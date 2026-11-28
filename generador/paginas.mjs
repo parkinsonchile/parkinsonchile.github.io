@@ -336,11 +336,58 @@ function chile() {
       <h3 class="mt-l">Cuentas chilenas en Instagram</h3>
       <div class="dir">${igChile.map((a) => `<article class="dir__item"><h3>${a.url ? `<a href="${a.url}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name)}</h3><p>${esc(a.description)}</p></article>`).join("")}</div>
       <p class="mt"><a class="steplink" href="donde-informarse.html#redes">Ver todas las cuentas recomendadas${icon.arrow}</a></p>`),
+    block("eventos", 6, "Eventos", "Encuentros, charlas y actividades de la comunidad.", eventosHtml()),
   ].join("");
   const body = pageHero({ crumbs: [HOME, ["Apoyos en Chile"]], eyebrow: "Sección 05 · Orientarse", title: "Apoyos en Chile", lead: "Conoce cómo tratar esta enfermedad en el país.", img: "tema-chile.jpg", alt: "Santiago con la cordillera de los Andes nevada al fondo", keyidea: "Para usar las garantías GES hay que atenderse en la red designada." })
-    + withToc([["ges", "Cobertura GES 62"], ["ruta", "Ruta de atención"], ["derechos", "Derechos y trámites"], ["centros", "Centros de salud"], ["redes", "Redes de apoyo"]], ["ges-62", "derechos-y-tramites"], content)
+    + withToc([["ges", "Cobertura GES 62"], ["ruta", "Ruta de atención"], ["derechos", "Derechos y trámites"], ["centros", "Centros de salud"], ["redes", "Redes de apoyo"], ["eventos", "Eventos"]], ["ges-62", "derechos-y-tramites"], content)
     + pager("parkinson-en-chile");
-  return page({ title: "Apoyos en Chile", description: "Cobertura GES Nº 62, ruta de atención, derechos y trámites, centros de salud y redes de apoyo para personas con Parkinson en Chile.", active: "parkinson-en-chile", body });
+  return page({ title: "Apoyos en Chile", description: "Cobertura GES Nº 62, ruta de atención, derechos y trámites, centros de salud, redes de apoyo y eventos para personas con Parkinson en Chile.", active: "parkinson-en-chile", body });
+}
+
+// Eventos: se arma solo con lo que haya en contenido.mjs (eventos.proximos / eventos.pasados)
+function eventosHtml() {
+  const E = C.eventos;
+  const fecha = (f) => new Date(`${f}T12:00:00`);
+  const dia = (f) => fecha(f).getDate();
+  const mes = (f) => fecha(f).toLocaleDateString("es-CL", { month: "short" }).replace(".", "");
+  const larga = (f) => fecha(f).toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const hoy = new Date().toISOString().slice(0, 10);
+  const proximos = E.proximos.filter((e) => e.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const pasados = [...E.pasados].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const vacio = (txt) => `<p class="events__empty">${esc(txt)}</p>`;
+
+  const listaProximos = proximos.length
+    ? `<ul class="events__list">${proximos.map((e) => `
+        <li class="event">
+          <span class="event__date"><b>${dia(e.fecha)}</b>${esc(mes(e.fecha))}</span>
+          <span class="event__body"><strong>${esc(e.titulo)}</strong>
+            <span class="small muted">${esc(larga(e.fecha))}${e.hora ? ` · ${esc(e.hora)} h` : ""}${e.lugar ? ` · ${esc(e.lugar)}` : ""}</span>
+            ${e.detalle ? `<span>${esc(e.detalle)}</span>` : ""}
+            ${e.enlace ? `<a class="steplink" href="${esc(e.enlace)}" target="_blank" rel="noopener">Más información${icon.ext}</a>` : ""}</span>
+        </li>`).join("")}</ul>`
+    : vacio("Aún no hay fechas publicadas.");
+
+  const listaPasados = pasados.length
+    ? pasados.map((e) => `
+        <article class="past">
+          <h4>${esc(e.titulo)} <span class="small muted">· ${esc(larga(e.fecha))}</span></h4>
+          ${e.detalle ? `<p>${esc(e.detalle)}</p>` : ""}
+          ${(e.fotos || []).length ? `<div class="past__photos">${e.fotos.map((f) => `<img src="assets/img/${esc(f)}" alt="${esc(e.titulo)}" loading="lazy">`).join("")}</div>` : ""}
+        </article>`).join("")
+    : vacio("Pronto compartiremos aquí las fotos de nuestros encuentros.");
+
+  const soon = proximos.length || pasados.length ? "" : `
+      <div class="events__soon">
+        <span class="events__soon-ico">${icon.calendar}</span>
+        <div><span class="card__tag">Muy pronto</span><p>${esc(E.aviso)}</p>
+        <a class="steplink" href="${C.contacto.whatsapp}" target="_blank" rel="noopener">Escríbenos por WhatsApp para enterarte primero${icon.arrow}</a></div>
+      </div>`;
+
+  return `${soon}
+      <div class="events">
+        <section class="events__col"><h3>${icon.calendar}Próximos eventos</h3>${listaProximos}</section>
+        <section class="events__col"><h3>${icon.camera}Eventos pasados</h3>${listaPasados}</section>
+      </div>`;
 }
 
 // =============================================================

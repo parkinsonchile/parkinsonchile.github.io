@@ -34,7 +34,7 @@ const todasLasSecciones = [
     sub: [["Medicamentos", "vivir-con-parkinson.html#medicamentos"], ["Ejercicio", "vivir-con-parkinson.html#ejercicio"], ["Alimentación", "vivir-con-parkinson.html#alimentacion"], ["Vida diaria", "vivir-con-parkinson.html#vida-diaria"]] },
   { id: "parkinson-en-chile", file: "parkinson-en-chile.html", nav: "Apoyos en Chile", label: "Apoyos en Chile", kicker: "Orientarse",
     copy: "Cobertura GES Nº 62, derechos y trámites, centros de salud y redes de apoyo.",
-    sub: [["GES", "parkinson-en-chile.html#ges"], ["Derechos", "parkinson-en-chile.html#derechos"], ["Servicios médicos", "parkinson-en-chile.html#centros"], ["Redes", "parkinson-en-chile.html#redes"]] },
+    sub: [["GES", "parkinson-en-chile.html#ges"], ["Derechos", "parkinson-en-chile.html#derechos"], ["Servicios médicos", "parkinson-en-chile.html#centros"], ["Redes", "parkinson-en-chile.html#redes"], ["Eventos", "parkinson-en-chile.html#eventos"]] },
   { id: "donde-informarse", file: "donde-informarse.html", nav: "Dónde informarse", label: "Dónde informarse", kicker: "Informarse",
     copy: "Encuentra fuentes de información confiables." },
   { id: "parkinson-en-el-mundo", oculta: true, file: "parkinson-en-el-mundo.html", nav: "En el mundo", label: "Parkinson en el mundo", kicker: "Explorar",
@@ -516,6 +516,16 @@ export const inicioBienvenida = {
   titulo: "Bienvenidos a la comunidad creada por enfermos de Parkinson y sus cuidadores, para enfermos de Parkinson y sus cuidadores.",
   bajada: "Formamos vínculos para acompañarnos, escucharnos y ayudarnos.",
   boton: "Vive con Parkinson: no define tus límites, tú los defines",
+};
+
+// Eventos (Apoyos en Chile → Eventos). Mientras las listas estén vacías se muestra el mensaje "Muy pronto".
+// Próximo evento:  { fecha: "2027-03-15", hora: "18:00", titulo: "...", lugar: "...", detalle: "...", enlace: "" }
+// Evento pasado:   { fecha: "2026-10-05", titulo: "...", detalle: "...", fotos: ["eventos/archivo1.jpg", ...] }
+//   (las fotos van en sitio-nuevo/assets/img/eventos/)
+export const eventos = {
+  aviso: "Estamos preparando esta sección. Informaremos los próximos eventos y compartiremos las fotos de los eventos pasados cuando los tengamos calendarizados.",
+  proximos: [],
+  pasados: [],
 };
 
 // Contador del inicio (al final de "¿Por dónde empiezo?"). Para actualizarlo, cambiar solo el número.

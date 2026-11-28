@@ -665,6 +665,31 @@ a.tile:hover { background: var(--forest); color: #fff; }
   .friends::before { left: 50%; top: 18%; transform: translate(-50%, -50%); }
 }
 
+/* ---------- Apoyos en Chile: eventos ---------- */
+.events__soon { display: flex; gap: 20px; align-items: flex-start; background: var(--lime-soft); border: 1px solid #dcefa5; border-radius: var(--radius); padding: clamp(18px, 3vw, 28px); margin-bottom: 24px; }
+.events__soon-ico { flex: none; width: 60px; height: 60px; border-radius: 16px; background: var(--forest); color: var(--lime); display: grid; place-items: center; }
+.events__soon-ico svg { width: 30px; height: 30px; }
+.events .steplink, .events__soon .steplink { margin: 0; }
+.events__soon p { margin: 4px 0 10px; font-size: 1.08rem; color: var(--deep); font-weight: 600; }
+.events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.events__col { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 3vw, 26px); }
+.events__col h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+.events__col h3 svg { width: 24px; height: 24px; color: var(--forest); }
+.events__empty { margin: 0; padding: 26px 16px; text-align: center; color: var(--muted); border: 2px dashed var(--mint-2); border-radius: var(--radius-s); background: var(--paper); }
+.events__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.event { display: flex; gap: 14px; align-items: flex-start; padding: 12px; border-radius: var(--radius-s); background: var(--mint); }
+.event__date { flex: none; width: 58px; text-align: center; background: var(--forest); color: #fff; border-radius: 12px; padding: 6px 0; font-size: .78rem; text-transform: uppercase; font-weight: 700; letter-spacing: .05em; }
+.event__date b { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--lime); }
+.event__body { display: flex; flex-direction: column; gap: 4px; }
+.past + .past { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.past h4 { margin: 0 0 6px; }
+.past__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.past__photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+@media (max-width: 760px) {
+  .events { grid-template-columns: minmax(0, 1fr); }
+  .events__soon { flex-direction: column; gap: 12px; }
+}
+
 /* ---------- Franja de contacto (en todas las páginas) ---------- */
 .contact-band { background: var(--forest); color: #e4f2eb; padding: clamp(36px, 5vw, 56px) 0; }
 .contact-band .container { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }

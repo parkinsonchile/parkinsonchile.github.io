@@ -348,7 +348,6 @@ function donde() {
     block("redes", 4, "Cuentas recomendadas en Instagram", "Médicos, terapeutas, investigación y comunidad, en Chile y el mundo.", `${ig}<p class="source-note">Selección elaborada a partir de notas de prensa y directorios institucionales revisados en ${C.REVISION}.</p>`),
   ].join("");
   const body = pageHero({ crumbs: [HOME, ["Dónde informarse"]], eyebrow: "Sección 06 · Informarse", title: "Dónde informarse", lead: "Encuentra fuentes de información confiables.", img: null })
-    + (C.PROTOTIPO ? `<div class="container"><div class="proto-banner">${icon.info}<p><strong>Sección nueva <span class="pending">Por validar</span></strong> Reúne fuentes que antes estaban en otras páginas (fuentes oficiales, organizaciones e Instagram). Confirmar si este es el contenido que se quiere aquí.</p></div></div>` : "")
     + withToc([["oficiales", "Fuentes oficiales"], ["organizaciones", "Organizaciones"], ["confiable", "Información confiable"], ["redes", "Instagram"]], [], content)
     + pager("donde-informarse");
   return page({ title: "Dónde informarse", description: "Fuentes oficiales en Chile, organizaciones de referencia, cómo reconocer información confiable y cuentas recomendadas.", active: "donde-informarse", body });

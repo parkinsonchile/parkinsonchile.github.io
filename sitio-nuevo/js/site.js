@@ -252,4 +252,53 @@
     }, { threshold: 0.6 });
     counters.forEach(function (el) { el.textContent = "0"; io.observe(el); });
   }
+
+  /* ---- Galería: ver fotos en grande (flechas, teclado y deslizar en celular) ---- */
+  var items = Array.prototype.slice.call(document.querySelectorAll("a[data-lightbox]"));
+  if (items.length) {
+    var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Foto ampliada");
+    box.innerHTML = '<img alt="">' +
+      '<button type="button" class="lightbox__close" aria-label="Cerrar">' + ico('<path d="M6 6l12 12M18 6 6 18"/>') + "</button>" +
+      '<button type="button" class="lightbox__prev" aria-label="Foto anterior">' + ico('<path d="M15 5l-7 7 7 7"/>') + "</button>" +
+      '<button type="button" class="lightbox__next" aria-label="Foto siguiente">' + ico('<path d="M9 5l7 7-7 7"/>') + "</button>" +
+      '<p class="lightbox__count" aria-live="polite"></p>';
+    document.body.appendChild(box);
+    var bigImg = box.querySelector("img"), count = box.querySelector(".lightbox__count");
+    var current = 0, lastFocus = null;
+    var show = function (i) {
+      current = (i + items.length) % items.length;
+      var a = items[current], thumb = a.querySelector("img");
+      bigImg.src = a.getAttribute("href");
+      bigImg.alt = thumb ? thumb.alt : "";
+      count.textContent = (current + 1) + " de " + items.length;
+      var nextA = items[(current + 1) % items.length];
+      (new Image()).src = nextA.getAttribute("href"); // precarga la siguiente
+    };
+    var open = function (i) { lastFocus = document.activeElement; show(i); box.hidden = false; document.body.style.overflow = "hidden"; box.querySelector(".lightbox__close").focus(); };
+    var close = function () { box.hidden = true; bigImg.src = ""; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+    items.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); open(i); }); });
+    box.querySelector(".lightbox__close").addEventListener("click", close);
+    box.querySelector(".lightbox__prev").addEventListener("click", function () { show(current - 1); });
+    box.querySelector(".lightbox__next").addEventListener("click", function () { show(current + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(current - 1);
+      else if (e.key === "ArrowRight") show(current + 1);
+    });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+  }
 })();

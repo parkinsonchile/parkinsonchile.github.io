@@ -53,6 +53,10 @@ Google Analytics (G-S5HH39X5H3) y Tag Manager (GTM-5TK657J4) ya están incluidos
   `generador/contenido.mjs` (bloque `fotos`) cambiar el nombre del archivo y poner `provisoria: false`.
 - Los botones verdes del inicio (Novedades/Instagram, Hazte parte, Emprendimientos) se activan solos al completar
   `instagram`, `hazteParte` o `emprendimientos` en el bloque `contacto` de `generador/contenido.mjs`.
+- Eventos (Apoyos en Chile → Eventos): se editan en el bloque `eventos` de `generador/contenido.mjs`. Cada evento
+  pasado con `id` tiene su propia página `evento-<id>.html` con resumen y galería (clic para ver en grande).
+  Las fotos van achicadas (máx. 1600 px) en `sitio-nuevo/assets/img/eventos/<id>/`, cada una con su versión
+  chica `-mini.jpg` (700 px) para la grilla. Los originales quedan en la carpeta `Fotos Evento` (no se suben).
 - Secciones ocultas (no se publican, pero su contenido se conserva): "Parkinson en el mundo", la hoja de ruta
   interactiva y los PDF "Directorio en Chile", "Recursos internacionales" y "Mi hoja de ruta". Se reactivan quitando
   `oculta: true` en `generador/contenido.mjs`.

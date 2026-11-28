@@ -345,49 +345,115 @@ function chile() {
 }
 
 // Eventos: se arma solo con lo que haya en contenido.mjs (eventos.proximos / eventos.pasados)
+const fechaDe = (f) => new Date(`${f}T12:00:00`);
+const diaDe = (f) => fechaDe(f).getDate();
+const mesDe = (f) => fechaDe(f).toLocaleDateString("es-CL", { month: "short" }).replace(".", "");
+const fechaLarga = (f) => { const t = fechaDe(f).toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); return t.charAt(0).toUpperCase() + t.slice(1); };
+const eventoFile = (e) => `evento-${e.id}.html`;
+const miniDe = (f) => f.replace(/\.jpg$/i, "-mini.jpg");
+
 function eventosHtml() {
   const E = C.eventos;
-  const fecha = (f) => new Date(`${f}T12:00:00`);
-  const dia = (f) => fecha(f).getDate();
-  const mes = (f) => fecha(f).toLocaleDateString("es-CL", { month: "short" }).replace(".", "");
-  const larga = (f) => fecha(f).toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const hoy = new Date().toISOString().slice(0, 10);
   const proximos = E.proximos.filter((e) => e.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const pasados = [...E.pasados].sort((a, b) => b.fecha.localeCompare(a.fecha));
-  const vacio = (txt) => `<p class="events__empty">${esc(txt)}</p>`;
+  const vacio = (txt, extra = "") => `<div class="events__empty"><p>${esc(txt)}</p>${extra}</div>`;
+  const wa = `<a class="steplink" href="${C.contacto.whatsapp}" target="_blank" rel="noopener">Escríbenos por WhatsApp para enterarte primero${icon.arrow}</a>`;
 
   const listaProximos = proximos.length
     ? `<ul class="events__list">${proximos.map((e) => `
         <li class="event">
-          <span class="event__date"><b>${dia(e.fecha)}</b>${esc(mes(e.fecha))}</span>
+          <span class="event__date"><b>${diaDe(e.fecha)}</b>${esc(mesDe(e.fecha))}</span>
           <span class="event__body"><strong>${esc(e.titulo)}</strong>
-            <span class="small muted">${esc(larga(e.fecha))}${e.hora ? ` · ${esc(e.hora)} h` : ""}${e.lugar ? ` · ${esc(e.lugar)}` : ""}</span>
+            <span class="small muted">${esc(fechaLarga(e.fecha))}${e.hora ? ` · ${esc(e.hora)} h` : ""}${e.lugar ? ` · ${esc(e.lugar)}` : ""}</span>
             ${e.detalle ? `<span>${esc(e.detalle)}</span>` : ""}
             ${e.enlace ? `<a class="steplink" href="${esc(e.enlace)}" target="_blank" rel="noopener">Más información${icon.ext}</a>` : ""}</span>
         </li>`).join("")}</ul>`
-    : vacio("Aún no hay fechas publicadas.");
+    : vacio(E.avisoProximos, wa);
 
   const listaPasados = pasados.length
-    ? pasados.map((e) => `
-        <article class="past">
-          <h4>${esc(e.titulo)} <span class="small muted">· ${esc(larga(e.fecha))}</span></h4>
-          ${e.detalle ? `<p>${esc(e.detalle)}</p>` : ""}
-          ${(e.fotos || []).length ? `<div class="past__photos">${e.fotos.map((f) => `<img src="assets/img/${esc(f)}" alt="${esc(e.titulo)}" loading="lazy">`).join("")}</div>` : ""}
-        </article>`).join("")
+    ? `<div class="pasts">${pasados.map((e) => `
+        <a class="past-card" href="${eventoFile(e)}">
+          <span class="past-card__img"><img src="assets/img/${e.carpeta}/${miniDe(e.portada)}" alt="" loading="lazy" width="700" height="467">
+            <span class="event__date"><b>${diaDe(e.fecha)}</b>${esc(mesDe(e.fecha))}</span></span>
+          <span class="past-card__body">
+            <strong>${esc(e.titulo)}</strong>
+            <span class="past-card__meta">${icon.pin}${esc(e.lugar)}</span>
+            ${e.asistentes ? `<span class="past-card__meta">${icon.users}${esc(e.asistentes)}</span>` : ""}
+            <span class="go">Ver resumen y fotos (${(e.fotos || []).length + (e.grupal ? 1 : 0)})${icon.arrow}</span>
+          </span>
+        </a>`).join("")}</div>`
     : vacio("Pronto compartiremos aquí las fotos de nuestros encuentros.");
 
   const soon = proximos.length || pasados.length ? "" : `
       <div class="events__soon">
         <span class="events__soon-ico">${icon.calendar}</span>
-        <div><span class="card__tag">Muy pronto</span><p>${esc(E.aviso)}</p>
-        <a class="steplink" href="${C.contacto.whatsapp}" target="_blank" rel="noopener">Escríbenos por WhatsApp para enterarte primero${icon.arrow}</a></div>
+        <div><span class="card__tag">Muy pronto</span><p>${esc(E.aviso)}</p>${wa}</div>
       </div>`;
 
   return `${soon}
       <div class="events">
-        <section class="events__col"><h3>${icon.calendar}Próximos eventos</h3>${listaProximos}</section>
         <section class="events__col"><h3>${icon.camera}Eventos pasados</h3>${listaPasados}</section>
+        <section class="events__col"><h3>${icon.calendar}Próximos eventos</h3>${listaProximos}</section>
       </div>`;
+}
+
+// Página de cada evento pasado: resumen + galería (se abre en grande al hacer clic)
+function eventoPagina(e) {
+  const fotos = [...(e.grupal ? [e.grupal] : []), ...(e.fotos || [])];
+  const ruta = (f) => `assets/img/${e.carpeta}/${f}`;
+  // Completar la última fila de 4: las últimas fotos se ensanchan si sobran espacios
+  const grilla = fotos.filter((f) => f !== e.grupal).length, resto = grilla % 4;
+  const ancho = (i) => { const k = i - (fotos.length - resto); if (!resto || k < 0) return ""; return resto === 1 ? " gallery-item--wide" : resto === 2 ? " gallery-item--x2" : k === resto - 1 ? " gallery-item--x2" : ""; };
+  const galeria = fotos.map((f, i) => `
+      <a class="gallery-item${f === e.grupal ? " gallery-item--wide" : ancho(i)}" href="${ruta(f)}" data-lightbox="evento">
+        <img src="${ruta(f === e.grupal ? f : miniDe(f))}" alt="${esc(e.titulo)}, foto ${i + 1} de ${fotos.length}" loading="${i < 4 ? "eager" : "lazy"}">
+      </a>`).join("");
+
+  const body = `
+<section class="page-hero event-hero">
+  <div class="container">
+    <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li><a href="index.html">Inicio</a></li><li><a href="parkinson-en-chile.html">Apoyos en Chile</a></li><li><a href="parkinson-en-chile.html#eventos">Eventos</a></li><li aria-current="page">${esc(e.titulo)}</li></ol></nav>
+    <div class="page-hero__grid">
+      <div>
+        <span class="eyebrow eyebrow--pill">Evento · ${esc(fechaLarga(e.fecha))}</span>
+        <h1>${esc(e.titulo)}</h1>
+        <p class="lead">${esc(e.bajada || "")}</p>
+        <ul class="event-facts">
+          <li>${icon.calendar}<span><small>Fecha</small>${esc(fechaLarga(e.fecha))}</span></li>
+          <li>${icon.pin}<span><small>Lugar</small>${esc(e.lugar)}</span></li>
+          ${e.asistentes ? `<li>${icon.users}<span><small>Participación</small>${esc(e.asistentes)}</span></li>` : ""}
+        </ul>
+      </div>
+      <div class="page-hero__img"><img src="${ruta(e.portada)}" alt="Asistentes al ${esc(e.titulo)}" width="800" height="533"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <span class="eyebrow">Resumen</span>
+    <h2>Qué hicimos ${pendingTag(e.pendiente)}</h2>
+    ${(e.resumen || []).map((p) => `<p class="lead-p">${esc(p)}</p>`).join("")}
+  </div>
+</section>
+
+<section class="section section--mint" id="fotos">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Galería</span><h2>Fotos del encuentro</h2><p>Haz clic en una foto para verla en grande.</p></div></div>
+    <div class="event-gallery">${galeria}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn--ghost" href="parkinson-en-chile.html#eventos">${icon.arrowLeft}Volver a Eventos</a>
+      <a class="btn btn--primary" href="#contacto">${icon.heart}Quiero participar en el próximo</a>
+    </div>
+  </div>
+</section>`;
+  return page({ title: e.titulo, description: `${e.titulo}: ${fechaLarga(e.fecha)} en ${e.lugar}. Resumen y galería de fotos.`, active: "parkinson-en-chile", body });
 }
 
 // =============================================================
@@ -589,3 +655,6 @@ export const paginas = {
   "descargas.html": descargasPage,
   "hoja-de-ruta.html": hojaDeRuta,
 };
+
+// Una página por cada evento pasado (evento-<id>.html)
+for (const e of C.eventos.pasados) if (e.id) paginas[`evento-${e.id}.html`] = () => eventoPagina(e);

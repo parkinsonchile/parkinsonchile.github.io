@@ -520,12 +520,34 @@ export const inicioBienvenida = {
 
 // Eventos (Apoyos en Chile → Eventos). Mientras las listas estén vacías se muestra el mensaje "Muy pronto".
 // Próximo evento:  { fecha: "2027-03-15", hora: "18:00", titulo: "...", lugar: "...", detalle: "...", enlace: "" }
-// Evento pasado:   { fecha: "2026-10-05", titulo: "...", detalle: "...", fotos: ["eventos/archivo1.jpg", ...] }
-//   (las fotos van en sitio-nuevo/assets/img/eventos/)
+// Evento pasado:   { id: "nombre-corto", fecha: "2026-10-05", titulo, lugar, asistentes, bajada, resumen: [párrafos],
+//                    carpeta: "eventos/nombre-corto", portada: "foto.jpg", grupal: "foto-ancha.jpg", fotos: [...] }
+//   Cada evento pasado con `id` tiene su propia página: evento-<id>.html (resumen + galería).
+//   Las fotos van en sitio-nuevo/assets/img/<carpeta>/, cada una con su versión chica "<nombre>-mini.jpg".
 export const eventos = {
   aviso: "Estamos preparando esta sección. Informaremos los próximos eventos y compartiremos las fotos de los eventos pasados cuando los tengamos calendarizados.",
+  avisoProximos: "Estamos preparando el calendario. Informaremos las próximas fechas apenas estén confirmadas.",
   proximos: [],
-  pasados: [],
+  pasados: [
+    {
+      id: "primer-encuentro",
+      fecha: "2026-11-12",
+      titulo: "Primer Encuentro de Parkinson Chile",
+      lugar: "Club de Golf La Dehesa, Santiago",
+      asistentes: "Más de 60 personas",
+      bajada: "Nuestro primer gran encuentro como comunidad.",
+      pendiente: true, // resumen escrito a partir de las fotos: confirmar con los fundadores
+      resumen: [
+        "El 12 de noviembre nos reunimos por primera vez como comunidad en el Club de Golf La Dehesa. Fuimos más de 60 personas: personas con Parkinson, sus familias, cuidadores y amigos de la Corporación.",
+        "Compartimos la mesa y una conversación abierta en la que varios asistentes tomaron el micrófono para contar su historia, sus aprendizajes y lo que significa vivir con Parkinson.",
+        "Fue una noche para conocernos, escucharnos y comprobar que nadie tiene que enfrentar solo el Parkinson. ¡Gracias a todos los que vinieron! Este fue el primero de muchos encuentros.",
+      ],
+      carpeta: "eventos/primer-encuentro",
+      portada: "encuentro-06.jpg",
+      grupal: "encuentro-04.jpg",
+      fotos: ["encuentro-02.jpg", "encuentro-03.jpg", "encuentro-05.jpg", "encuentro-08.jpg", "encuentro-09.jpg", "encuentro-10.jpg", "encuentro-11.jpg", "encuentro-01.jpg", "encuentro-07.jpg", "encuentro-12.jpg", "encuentro-06.jpg"],
+    },
+  ],
 };
 
 // Contador del inicio (al final de "¿Por dónde empiezo?"). Para actualizarlo, cambiar solo el número.

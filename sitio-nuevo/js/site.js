@@ -253,10 +253,13 @@
     counters.forEach(function (el) { el.textContent = "0"; io.observe(el); });
   }
 
-  /* ---- Galería: ver fotos en grande (flechas, teclado y deslizar en celular) ---- */
-  var items = Array.prototype.slice.call(document.querySelectorAll("a[data-lightbox]"));
-  if (items.length) {
+  /* ---- Fotos en grande (visor) y carrusel de eventos ---- */
+  var allPics = Array.prototype.slice.call(document.querySelectorAll("a[data-lightbox]"));
+  if (allPics.length) {
     var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+    var groups = {};
+    allPics.forEach(function (a) { var g = a.getAttribute("data-lightbox"); (groups[g] = groups[g] || []).push(a); });
+
     var box = document.createElement("div");
     box.className = "lightbox";
     box.hidden = true;
@@ -270,35 +273,80 @@
       '<p class="lightbox__count" aria-live="polite"></p>';
     document.body.appendChild(box);
     var bigImg = box.querySelector("img"), count = box.querySelector(".lightbox__count");
-    var current = 0, lastFocus = null;
+    var prevBtn = box.querySelector(".lightbox__prev"), nextBtn = box.querySelector(".lightbox__next");
+    var items = [], current = 0, lastFocus = null, onChange = null;
     var show = function (i) {
       current = (i + items.length) % items.length;
       var a = items[current], thumb = a.querySelector("img");
       bigImg.src = a.getAttribute("href");
       bigImg.alt = thumb ? thumb.alt : "";
-      count.textContent = (current + 1) + " de " + items.length;
-      var nextA = items[(current + 1) % items.length];
-      (new Image()).src = nextA.getAttribute("href"); // precarga la siguiente
+      count.textContent = items.length > 1 ? (current + 1) + " de " + items.length : "";
+      if (items.length > 1) (new Image()).src = items[(current + 1) % items.length].getAttribute("href");
+      if (onChange) onChange(current);
     };
-    var open = function (i) { lastFocus = document.activeElement; show(i); box.hidden = false; document.body.style.overflow = "hidden"; box.querySelector(".lightbox__close").focus(); };
-    var close = function () { box.hidden = true; bigImg.src = ""; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
-    items.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); open(i); }); });
-    box.querySelector(".lightbox__close").addEventListener("click", close);
-    box.querySelector(".lightbox__prev").addEventListener("click", function () { show(current - 1); });
-    box.querySelector(".lightbox__next").addEventListener("click", function () { show(current + 1); });
-    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    var openBox = function (group, i, cb) {
+      items = groups[group]; onChange = cb || null;
+      prevBtn.hidden = nextBtn.hidden = items.length < 2;
+      lastFocus = document.activeElement; show(i);
+      box.hidden = false; document.body.style.overflow = "hidden";
+      box.querySelector(".lightbox__close").focus();
+    };
+    var closeBox = function () { box.hidden = true; bigImg.src = ""; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+    box.querySelector(".lightbox__close").addEventListener("click", closeBox);
+    prevBtn.addEventListener("click", function () { show(current - 1); });
+    nextBtn.addEventListener("click", function () { show(current + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
     document.addEventListener("keydown", function (e) {
       if (box.hidden) return;
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft") show(current - 1);
-      else if (e.key === "ArrowRight") show(current + 1);
+      if (e.key === "Escape") closeBox();
+      else if (e.key === "ArrowLeft" && items.length > 1) show(current - 1);
+      else if (e.key === "ArrowRight" && items.length > 1) show(current + 1);
     });
-    var x0 = null;
-    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    box.addEventListener("touchend", function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    var swipe = function (el, fn) {
+      var x0 = null;
+      el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      el.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) fn(dx < 0 ? 1 : -1);
+      });
+    };
+    swipe(box, function (d) { if (items.length > 1) show(current + d); });
+
+    // Carrusel: la foto grande cambia con flechas, miniaturas o deslizando; al tocarla se abre en pantalla completa
+    document.querySelectorAll("[data-carousel]").forEach(function (car) {
+      var thumbs = Array.prototype.slice.call(car.querySelectorAll(".carousel__thumb"));
+      var img = car.querySelector(".carousel__img"), counter = car.querySelector(".carousel__count");
+      var strip = car.querySelector(".carousel__thumbs");
+      var group = thumbs[0].getAttribute("data-lightbox"), pos = 0;
+      var go = function (i) {
+        pos = (i + thumbs.length) % thumbs.length;
+        var t = thumbs[pos];
+        img.src = t.getAttribute("href");
+        img.alt = t.querySelector("img").alt;
+        counter.textContent = (pos + 1) + " / " + thumbs.length;
+        thumbs.forEach(function (x, k) { x.classList.toggle("is-active", k === pos); });
+        var left = t.offsetLeft - strip.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
+        strip.scrollTo({ left: left, behavior: "smooth" });
+        (new Image()).src = thumbs[(pos + 1) % thumbs.length].getAttribute("href");
+      };
+      thumbs.forEach(function (t, i) { t.addEventListener("click", function (e) { e.preventDefault(); go(i); }); });
+      car.querySelector(".carousel__btn--prev").addEventListener("click", function () { go(pos - 1); });
+      car.querySelector(".carousel__btn--next").addEventListener("click", function () { go(pos + 1); });
+      img.addEventListener("click", function () { openBox(group, pos, go); });
+      swipe(car.querySelector(".carousel__stage"), function (d) { go(pos + d); });
+      car.setAttribute("tabindex", "-1");
+      car.addEventListener("keydown", function (e) {
+        if (!box.hidden) return;
+        if (e.key === "ArrowLeft") go(pos - 1);
+        else if (e.key === "ArrowRight") go(pos + 1);
+      });
+    });
+
+    // Fotos sueltas (fuera de un carrusel): clic para verlas en grande
+    allPics.forEach(function (a) {
+      if (a.closest("[data-carousel]")) return;
+      a.addEventListener("click", function (e) { e.preventDefault(); var g = a.getAttribute("data-lightbox"); openBox(g, groups[g].indexOf(a)); });
     });
   }
 })();

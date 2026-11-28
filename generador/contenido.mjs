@@ -568,12 +568,9 @@ export const quienesSomosTexto = {
 // Fotos provisorias: reemplazar por las fotos reales de la comunidad (cambiar el nombre del archivo aquí
 // y poner provisoria: false). Las fotos van en sitio-nuevo/assets/img/.
 export const fotos = {
-  portada: { img: "pareja-parque.jpg", alt: "Comunidad Parkinson Chile", provisoria: true },
-  galeria: [
-    { img: "contacto-familia.jpg", alt: "Encuentro de la comunidad Parkinson Chile", provisoria: true },
-    { img: "tema-vida.jpg", alt: "Encuentro de la comunidad Parkinson Chile", provisoria: true },
-    { img: "tema-movimiento.jpg", alt: "Encuentro de la comunidad Parkinson Chile", provisoria: true },
-  ],
+  // Foto grupal real del Primer Encuentro (IMG_4235): portada del inicio y foto grande de Quiénes somos
+  portada: { img: "comunidad-primer-encuentro.jpg", alt: "Más de 60 personas de la comunidad Parkinson Chile reunidas en el Primer Encuentro, en el Club de Golf La Dehesa", provisoria: false },
+  comunidadPie: "Primer Encuentro de Parkinson Chile · 12 de noviembre de 2026 · Club de Golf La Dehesa",
 };
 
 // Página "¿Te diagnosticaron Parkinson?" (reemplaza a la hoja de ruta)

@@ -58,6 +58,10 @@ function inicio() {
     <div class="section-head"><div><h2>¿Por dónde empiezo?</h2><p>Elige la opción que mejor te describe.</p></div></div>
     <div class="starts">${starts}</div>
     <div class="tiles">${tiles}</div>
+    <div class="friends">
+      <span class="friends__num" style="min-width:${String(C.amigos.cantidad).length + 1}ch"><span aria-hidden="true">+</span><span class="js-count" data-to="${C.amigos.cantidad}">${C.amigos.cantidad}</span></span>
+      <span class="friends__text"><strong>${esc(C.amigos.texto)}</strong><span>${esc(C.amigos.bajada)}</span></span>
+    </div>
   </div>
 </section>
 

@@ -518,6 +518,13 @@ export const inicioBienvenida = {
   boton: "Vive con Parkinson: no define tus límites, tú los defines",
 };
 
+// Contador del inicio (al final de "¿Por dónde empiezo?"). Para actualizarlo, cambiar solo el número.
+export const amigos = {
+  cantidad: 100,
+  texto: "Amigos de la Corporación",
+  bajada: "y seguimos creciendo. Nadie tiene que enfrentar solo el Parkinson.",
+};
+
 export const quienesSomosTexto = {
   corporacion: "Parkinson Chile es una corporación sin fines de lucro, creada para generar comunidad y compartir información confiable a todas las personas que viven con Parkinson y a sus familias en Chile.",
   origen: "El proyecto fue formado el 3 de agosto de 2023 por Diego Figueroa y Andrés Vielva como una instancia de acompañamiento. El grupo se fue fortaleciendo con nuevos miembros que fueron aportando sus experiencias y capacidades. En 2026, la iniciativa ya alcanzó un grado de robustez para convertirse en una corporación orientada a ampliar el alcance del apoyo a más personas.",

@@ -230,4 +230,26 @@
     }
   });
   openDetailsFromHash(location.hash);
+
+  /* ---- Contador de amigos: sube de 0 al número al aparecer en pantalla ---- */
+  var counters = document.querySelectorAll(".js-count");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (counters.length && "IntersectionObserver" in window && !calm) {
+    var runCount = function (el) {
+      var to = parseInt(el.getAttribute("data-to"), 10) || 0, t0 = null, dur = 1400;
+      var step = function (t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min((t - t0) / dur, 1);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); runCount(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { el.textContent = "0"; io.observe(el); });
+  }
 })();

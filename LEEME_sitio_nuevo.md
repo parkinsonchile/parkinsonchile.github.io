@@ -45,3 +45,14 @@ Cuando el dueño apruebe el cambio:
 5. No borrar el sitio de ChatGPT hasta un mes después, por si hay que volver atrás.
 
 Google Analytics (G-S5HH39X5H3) y Tag Manager (GTM-5TK657J4) ya están incluidos y solo se activan en parkinsonchile.org.
+
+## Fotos provisorias y enlaces pendientes
+
+- Las fotos de la comunidad (portada del inicio y 3 fotos en Quiénes somos) son provisorias y se ven con la etiqueta
+  "Foto provisoria". Para cambiarlas: copiar las fotos reales a `sitio-nuevo/assets/img/` y en
+  `generador/contenido.mjs` (bloque `fotos`) cambiar el nombre del archivo y poner `provisoria: false`.
+- Los botones verdes del inicio (Novedades/Instagram, Hazte parte, Emprendimientos) se activan solos al completar
+  `instagram`, `hazteParte` o `emprendimientos` en el bloque `contacto` de `generador/contenido.mjs`.
+- Secciones ocultas (no se publican, pero su contenido se conserva): "Parkinson en el mundo", la hoja de ruta
+  interactiva y los PDF "Directorio en Chile", "Recursos internacionales" y "Mi hoja de ruta". Se reactivan quitando
+  `oculta: true` en `generador/contenido.mjs`.

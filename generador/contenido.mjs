@@ -12,28 +12,38 @@ export const contacto = {
   telefono: "+56 9 9522 0884",
   telefonoHref: "+56995220884",
   whatsapp: "https://wa.me/56995220884",
+  formulario: "https://forms.gle/Ph7w6iQchoU45Nuy5",
+  // Pendientes: cuando existan, poner aquí la dirección y el botón del inicio se activa solo.
+  instagram: "",
+  emprendimientos: "",
+  hazteParte: "",
 };
 
-// ---------- Secciones (las seis del documento maestro) ----------
-// Para ocultar una sección sin perder su contenido: oculta: true (no se publica ni aparece en menús).
+// ---------- Secciones del menú (revisión de los fundadores, noviembre 2026) ----------
+// sub: submenú desplegable [texto, enlace]. Para ocultar una sección sin perder su contenido: oculta: true.
 const todasLasSecciones = [
-  { id: "quienes-somos", file: "quienes-somos.html", nav: "Quiénes somos", label: "Quiénes somos", kicker: "Conocernos", img: "tema-vida.jpg",
+  { id: "quienes-somos", file: "quienes-somos.html", nav: "Quiénes somos", label: "Quiénes somos", kicker: "Conocernos",
     copy: "Nuestra historia, misión, visión y las personas detrás de Parkinson Chile." },
-  { id: "que-es-el-parkinson", file: "que-es-el-parkinson.html", nav: "Qué es", label: "Qué es el Parkinson", kicker: "Comprender", img: "pareja-parque.jpg",
+  { id: "que-es-el-parkinson", file: "que-es-el-parkinson.html", nav: "Qué es el Parkinson", label: "Qué es el Parkinson", kicker: "Comprender",
     copy: "Qué ocurre en el cerebro, síntomas motores y no motores, causas y mitos." },
-  { id: "diagnostico", file: "diagnostico.html", nav: "Diagnóstico", label: "Diagnóstico", kicker: "Detectar", img: "lamina-14.jpg",
-    copy: "Señales de consulta, cómo se llega al diagnóstico y cómo preparar la cita." },
-  { id: "vivir-con-parkinson", file: "vivir-con-parkinson.html", nav: "Vivir con Parkinson", label: "Vivir con Parkinson", kicker: "Acompañar", img: "lamina-13.jpg",
-    copy: "Tratamiento, medicamentos, ejercicio, alimentación, vida diaria y tratamientos avanzados." },
-  { id: "parkinson-en-chile", file: "parkinson-en-chile.html", nav: "En Chile", label: "Parkinson en Chile", kicker: "Orientarse", img: "tema-chile.jpg",
-    copy: "GES Nº 62, ruta de atención, derechos y trámites, centros y grupos de pacientes." },
-  { id: "parkinson-en-el-mundo", oculta: true, file: "parkinson-en-el-mundo.html", nav: "En el mundo", label: "Parkinson en el mundo", kicker: "Explorar", img: null,
+  { id: "diagnostico", file: "diagnostico.html", nav: "Diagnóstico", label: "Diagnóstico", kicker: "Detectar",
+    copy: "Síntomas, cómo se llega al diagnóstico y qué hacer si te acaban de diagnosticar.",
+    sub: [["Síntomas", "que-es-el-parkinson.html#sintomas"], ["Diagnóstico", "diagnostico.html"], ["Tratamiento", "vivir-con-parkinson.html#tratamiento"], ["Recién diagnosticado", "recien-diagnosticado.html"]] },
+  { id: "vivir-con-parkinson", file: "vivir-con-parkinson.html", nav: "Vivir con Parkinson", label: "Vivir con Parkinson", kicker: "Acompañar",
+    copy: "Tratamiento, medicamentos, ejercicio, alimentación, vida diaria y equipo de apoyo.",
+    sub: [["Medicamentos", "vivir-con-parkinson.html#medicamentos"], ["Ejercicio", "vivir-con-parkinson.html#ejercicio"], ["Alimentación", "vivir-con-parkinson.html#alimentacion"], ["Vida diaria", "vivir-con-parkinson.html#vida-diaria"]] },
+  { id: "parkinson-en-chile", file: "parkinson-en-chile.html", nav: "Apoyos en Chile", label: "Apoyos en Chile", kicker: "Orientarse",
+    copy: "Cobertura GES Nº 62, derechos y trámites, centros de salud y redes de apoyo.",
+    sub: [["GES", "parkinson-en-chile.html#ges"], ["Derechos", "parkinson-en-chile.html#derechos"], ["Servicios médicos", "parkinson-en-chile.html#centros"], ["Redes", "parkinson-en-chile.html#redes"]] },
+  { id: "donde-informarse", file: "donde-informarse.html", nav: "Dónde informarse", label: "Dónde informarse", kicker: "Informarse",
+    copy: "Encuentra fuentes de información confiables." },
+  { id: "parkinson-en-el-mundo", oculta: true, file: "parkinson-en-el-mundo.html", nav: "En el mundo", label: "Parkinson en el mundo", kicker: "Explorar",
     copy: "Organizaciones, centros internacionales de referencia y figuras públicas." },
 ];
 
 // ---------- Descargas (PDF) ----------
 const todasLasDescargas = [
-  { id: "hoja-de-ruta", title: "Mi hoja de ruta", desc: "Los primeros pasos después del diagnóstico, etapa por etapa, con casillas para marcar.", seccion: "diagnostico", destacado: true },
+  { id: "hoja-de-ruta", oculta: true, title: "Mi hoja de ruta", desc: "Los primeros pasos después del diagnóstico, etapa por etapa, con casillas para marcar.", seccion: "diagnostico", destacado: true },
   { id: "preparar-la-consulta", title: "Preparar la consulta", desc: "Lista para llevar, 10 preguntas para el especialista y un registro de síntomas para completar.", seccion: "diagnostico", destacado: true },
   { id: "ges-62", title: "GES Nº 62: cómo usarlo", desc: "Garantías, cómo activarlo con Fonasa o Isapre, costos, plazos, reclamos y ruta de atención.", seccion: "parkinson-en-chile", destacado: true },
   { id: "derechos-y-tramites", title: "Derechos y trámites", desc: "Credencial de discapacidad, beneficios, licencia de conducir y pensión de invalidez.", seccion: "parkinson-en-chile", destacado: true },
@@ -42,7 +52,7 @@ const todasLasDescargas = [
   { id: "alimentacion", title: "Alimentación", desc: "Objetivos, una base cotidiana y prioridades prácticas.", seccion: "vivir-con-parkinson" },
   { id: "vida-diaria", title: "Vida diaria y autonomía", desc: "Estrategias, seis áreas a observar y cómo organizar el día.", seccion: "vivir-con-parkinson" },
   { id: "tratamientos-avanzados", title: "Tratamientos avanzados: DBS, HIFU y RF", desc: "Cómo funcionan, cuándo se evalúan, fortalezas, límites y fuentes.", seccion: "vivir-con-parkinson" },
-  { id: "directorio-chile", title: "Directorio en Chile", desc: "Centros con experiencia en DBS, grupos de pacientes por región y fuentes oficiales.", seccion: "parkinson-en-chile" },
+  { id: "directorio-chile", oculta: true, title: "Directorio en Chile", desc: "Centros con experiencia en DBS, grupos de pacientes por región y fuentes oficiales.", seccion: "parkinson-en-chile" },
   { id: "recursos-internacionales", oculta: true, title: "Recursos internacionales", desc: "Organizaciones, centros de referencia y cuentas de Instagram recomendadas.", seccion: "parkinson-en-el-mundo" },
 ];
 
@@ -216,6 +226,7 @@ export const equipo = [
   ["Fonoaudiología", "Voz, comunicación y deglución."],
   ["Salud mental", "Ánimo, adaptación, cognición y apoyo."],
   ["Nutrición", "Peso, hidratación, tránsito y comidas/fármacos."],
+  ["Terapias alternativas", "Acupuntura y otras técnicas."],
 ];
 
 // Fichas detalladas (web resume, PDF completo). Formato: [título sección, [[título, texto], ...]]
@@ -497,3 +508,100 @@ export const instagram = [
     { region: "Mundo", name: "Esther Labib-Kiyarash (@shakinginmyboots1)", description: "Activismo en Parkinson de inicio temprano; navegación del sistema de salud.", url: "https://www.instagram.com/shakinginmyboots1/" },
   ] },
 ];
+
+// =====================================================================
+// Textos de la revisión de los fundadores ("Revisión web 2", noviembre 2026)
+// =====================================================================
+export const inicioBienvenida = {
+  titulo: "Bienvenidos a la comunidad creada por enfermos de Parkinson y sus cuidadores, para enfermos de Parkinson y sus cuidadores.",
+  bajada: "Formamos vínculos para acompañarnos, escucharnos y ayudarnos.",
+  boton: "Vive con Parkinson: no define tus límites, tú los defines",
+};
+
+export const quienesSomosTexto = {
+  corporacion: "Parkinson Chile es una corporación sin fines de lucro, creada para generar comunidad y compartir información confiable a todas las personas que viven con Parkinson y a sus familias en Chile.",
+  origen: "El proyecto fue formado el 3 de agosto de 2023 por Diego Figueroa y Andrés Vielva como una instancia de acompañamiento. El grupo se fue fortaleciendo con nuevos miembros que fueron aportando sus experiencias y capacidades. En 2026, la iniciativa ya alcanzó un grado de robustez para convertirse en una corporación orientada a ampliar el alcance del apoyo a más personas.",
+  mision: "Acompañarnos, escucharnos y ayudarnos mutuamente, generando una comunidad en la que cada integrante pueda sentirse comprendido por personas que conocen, desde su propia experiencia, lo que significa vivir con esta enfermedad.",
+  vision: "Queremos construir una comunidad cercana, respetuosa y solidaria, donde ninguna persona tenga que enfrentar sola las dudas, temores, cambios y desafíos asociados al Parkinson.",
+  haciaDonde: "Queremos ser el nexo, vínculo, vitrina y plataforma que reúna y congregue todas las instancias relacionadas al Parkinson en Chile.",
+};
+
+// Fotos provisorias: reemplazar por las fotos reales de la comunidad (cambiar el nombre del archivo aquí
+// y poner provisoria: false). Las fotos van en sitio-nuevo/assets/img/.
+export const fotos = {
+  portada: { img: "pareja-parque.jpg", alt: "Comunidad Parkinson Chile", provisoria: true },
+  galeria: [
+    { img: "contacto-familia.jpg", alt: "Encuentro de la comunidad Parkinson Chile", provisoria: true },
+    { img: "tema-vida.jpg", alt: "Encuentro de la comunidad Parkinson Chile", provisoria: true },
+    { img: "tema-movimiento.jpg", alt: "Encuentro de la comunidad Parkinson Chile", provisoria: true },
+  ],
+};
+
+// Página "¿Te diagnosticaron Parkinson?" (reemplaza a la hoja de ruta)
+export const recienDiagnosticado = {
+  bienvenida: "¡Bienvenido a Parkinson Chile! No es el club al que pensabas inscribirte, pero te prometemos que la gente es buenísima. Este espacio es para acompañarte en un camino con altibajos (literalmente, a veces), pero también con muchas sorpresas buenas. No estás solo.",
+  parrafos: [
+    "Partamos por lo más importante: el Parkinson no es mortal en sí mismo. Es una condición crónica y progresiva, pero con buen tratamiento la mayoría de las personas vive muchos años con buena calidad de vida. Hasta es posible que, después de tanta incertidumbre, sientas alivio al ponerle nombre a lo que te pasa. “Ah, era esto. Ok, con esto se puede”.",
+    "Vas a sentir muchas cosas y todas valen. Enójate, llora, pégale a un cojín. Compartirlo con los tuyos es el primer paso para hacer las paces con esta nueva etapa.",
+  ],
+  // html: texto propio del sitio (no viene de usuarios), por eso admite <strong>, listas y enlaces.
+  pasos: [
+    { id: "informate", titulo: "Infórmate (sin volverte loco)", html: `
+      <p>Mientras más sepas, más control tendrás. Pero ojo: Google a las 3 de la mañana no es tu amigo. Conversa con tu médico y elige una o dos fuentes confiables, como la <a href="https://www.michaeljfox.org/" target="_blank" rel="noopener">Fundación Michael J. Fox</a>, la <a href="https://www.apdaparkinson.org/" target="_blank" rel="noopener">Asociación Americana de Parkinson</a> o la <a href="https://davisphinneyfoundation.org/" target="_blank" rel="noopener">Davis Phinney Foundation</a>, todas con material en español.</p>
+      <p>Y busca a tu gente: nadie entiende mejor un chiste sobre temblores que otro que tiembla. Únete a grupos como “Parkinson Chile” o “Life with Parkinson” en Facebook, o acércate a esta comunidad. Ahí encontrarás comprensión, datos prácticos y, muchas veces, amistades nuevas.</p>
+      <p><strong>Tres claves para sentirte mejor:</strong></p>
+      <ul class="dots">
+        <li><strong>¡Muévete!</strong> Camina, pedalea, nada, baila (aunque bailes como tío en matrimonio). El ejercicio regular es una de tus mejores herramientas: mejora los síntomas y te mantiene fuerte e independiente.</li>
+        <li><strong>Busca la calma.</strong> El estrés y el Parkinson son malas juntas: se potencian.</li>
+        <li><strong>Sigue conectado.</strong> Tus amigos y tu familia son tu mejor medicina (y no tienen efectos secundarios… casi nunca).</li>
+      </ul>` },
+    { id: "conoce", titulo: "Conoce tu Parkinson", html: `
+      <p>No hay dos Parkinson iguales. El tuyo es único, igual que tú. Original de fábrica.</p>
+      <div class="cards cards--2">
+        <div class="card"><h4>Síntomas motores</h4><ul class="dots">
+          <li>Lentitud en tareas cotidianas como comer, escribir o caminar.</li>
+          <li>Rigidez o dolor en brazos y piernas.</li>
+          <li>Temblor en reposo, generalmente en una mano. Aparece justo cuando estás nervioso, como buen inoportuno.</li>
+          <li>Menos expresión en el rostro. Ventaja: tienes cara de póker garantizada.</li>
+          <li>Voz más baja y cambios al caminar: pasos cortos, arrastrar un pie o balancear menos un brazo.</li>
+          <li>Dificultades de equilibrio y tendencia a encorvarse.</li>
+        </ul></div>
+        <div class="card"><h4>Síntomas no motores</h4><ul class="dots">
+          <li>Cambios de ánimo: depresión, ansiedad o apatía.</li>
+          <li>Pérdida del olfato (adiós al aroma del café, pero también al del metro en hora punta).</li>
+          <li>Estreñimiento.</li>
+          <li>Problemas de sueño y cansancio.</li>
+          <li>Entre otros.</li>
+        </ul></div>
+      </div>
+      <p>Busca un neurólogo especialista en trastornos del movimiento y sigue tu tratamiento; nunca cambies la medicación por tu cuenta. Tú y tu equipo médico forman una dupla y tu parte cuenta mucho.</p>
+      <p>¡Y ríete harto! Puede que camines, hables o escribas distinto. Si tu firma ya no se parece a tu firma, piénsalo así: ahora nadie te la puede falsificar.</p>` },
+    { id: "preparate", titulo: "Prepárate y disfruta el hoy", html: `
+      <p>Un poco de previsión da tranquilidad. Las barras de apoyo en el baño y los pasamanos en las escaleras serán tus nuevos mejores amigos. Si piensas cambiarte de casa, prefiere espacios amplios y sin escaleras. El departamento de cuarto piso sin ascensor puede esperar a otra vida.</p>
+      <p>Pero vive un día a la vez. Nadie sabe cómo estarás en 2, 5 o 10 años, ni siquiera tu neurólogo (y él estudió harto). Eso también significa que hay mucho por escribir. Lo que hagas hoy marca la diferencia.</p>` },
+    { id: "habitos", titulo: "Pequeños hábitos, grandes cambios", html: `
+      <ul class="dots">
+        <li><strong>Suma fibra:</strong> pan y cereales integrales, ensalada en almuerzo y cena. Tu intestino te lo agradecerá personalmente.</li>
+        <li><strong>Muévete cada día:</strong> caminar, estirarte o salir a dar una vuelta ya suma.</li>
+        <li><strong>Camina erguido y con pasos largos:</strong> el Parkinson quiere encorvarte. No le des el gusto.</li>
+      </ul>
+      <p>Y regálate tiempo. Deja que otro maneje: tú ahora eres copiloto oficial, encargado del paisaje y la música. Mira un atardecer, toma ese café pendiente con un amigo, dale las gracias a quienes te cuidan. Medita, canta, toca un instrumento (el temblor puede ser un gran aliado para la maraca).</p>
+      <p>Cuando te sientas listo, mira a tu alrededor: hay otras personas con Parkinson que se sienten solas. Arma una comunidad en tu barrio o comuna. Nadie acompaña mejor que quien vive lo mismo, y verás que ayudar a otros también te hace bien a ti.</p>` },
+  ],
+  cierre: "¡Manos a la obra! Las cartas ya están echadas, y tú decides cómo jugarlas. Aunque te tiemble un poco la mano al barajar.",
+  lema: "El Parkinson no define tus límites. Tú los defines.",
+};
+
+// Apoyos en Chile: textos nuevos
+export const gesTexto = {
+  intro: "La enfermedad de Parkinson cuenta con garantías explícitas en salud (GES), orientadas a la confirmación diagnóstica, acceso a tratamiento y plazos de atención definidos según previsión y normativa vigente.",
+  detalle: "Las Garantías Explícitas en Salud (GES), antes conocidas como plan AUGE, son un beneficio legal en Chile para afiliados de Fonasa e Isapres. Asegura cuatro derechos exigibles por ley: acceso a la atención, oportunidad con plazos máximos, calidad acreditada y protección financiera. En el sistema público (Fonasa) la atención es gratuita por Copago Cero, mientras que en Isapre el paciente paga un copago fijo máximo del 20%. Para activarlo, el médico debe confirmar el diagnóstico y entregar una notificación oficial que se presenta en el CESFAM o en la Isapre.",
+  superintendencia: "https://www.superdesalud.gob.cl/orientacion-en-salud/enfermedad-de-parkinson/",
+};
+export const centrosSalud = {
+  parrafos: [
+    "Las personas enfermas de Parkinson requieren atención integral y rehabilitación. El manejo combina seguimiento neurológico con terapias complementarias (como kinesiología, fonoaudiología, terapia ocupacional y apoyo psicológico) para cuidar la movilidad, la autonomía y el bienestar diario.",
+    "En Chile, existen diversos centros de salud y profesionales que entregan servicios médicos asociados al Parkinson. Aquí presentamos algunos que conocemos y recomendamos, todos ubicados en Santiago:",
+  ],
+  lista: [["Cenpar", "https://cenpar.org/"], ["Cetram", "https://cetram.cl/"], ["Inmov", "https://www.clinicainmov.cl/"]],
+};

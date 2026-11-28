@@ -30,20 +30,35 @@ export const icon = {
   clipboard: svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/>'),
 };
 
-// ---------- Logo ----------
+// ---------- Logo y lema ----------
+export const LEMA = "Juntos somos más";
 const logo = (prefix) => `<span class="brand__mark"><img src="${prefix}assets/img/brand-tree.svg" alt="" width="38" height="38"></span>`;
+
+/** Foto con etiqueta "Foto provisoria" mientras no lleguen las fotos reales. f = { img, alt, provisoria } */
+export function foto(f, { cls = "", w = 1200, h = 800, lazy = true } = {}) {
+  const tag = f.provisoria && PROTOTIPO ? `<span class="photo-tag">Foto provisoria</span>` : "";
+  return `<figure class="photo ${cls}"><img src="assets/img/${f.img}" alt="${esc(f.alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ""}>${tag}</figure>`;
+}
 
 // ---------- Encabezado ----------
 function header(active, prefix) {
-  const links = secciones.map((s) =>
-    `<a href="${prefix}${s.file}"${active === s.id ? ' aria-current="page"' : ""}>${esc(s.nav)}</a>`).join("");
+  const links = secciones.map((s) => {
+    const cur = active === s.id ? ' aria-current="page"' : "";
+    if (!s.sub) return `<div class="nav-item"><a href="${prefix}${s.file}"${cur}>${esc(s.nav)}</a></div>`;
+    const id = `sub-${s.id}`;
+    return `<div class="nav-item has-sub">
+        <a href="${prefix}${s.file}"${cur}>${esc(s.nav)}</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="${id}" aria-label="Ver temas de ${esc(s.nav)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="sub" id="${id}">${s.sub.map((x) => `<li><a href="${prefix}${x[1]}">${esc(x[0])}</a></li>`).join("")}</ul>
+      </div>`;
+  }).join("\n      ");
   return `
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="utility">
   <div class="container">
     <p class="utility__note" style="margin:0">${icon.info}<span>Guía educativa<span class="long">: no reemplaza la consulta médica</span></span></p>
     <div class="utility__tools">
-      <a class="utility__cta" href="${prefix}hoja-de-ruta.html"${active === "hoja-de-ruta" ? ' aria-current="page"' : ""}>¿Recién diagnosticado? <span class="long">Tu hoja de ruta</span></a>
+      <a class="utility__cta" href="${prefix}recien-diagnosticado.html"${active === "recien-diagnosticado" ? ' aria-current="page"' : ""}>¿Te diagnosticaron Parkinson?<span class="long"> Empieza aquí</span></a>
       <a class="utility__wa" href="${contacto.whatsapp}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icon.whatsappLogo}<span class="long">WhatsApp</span></a>
       <a href="mailto:${contacto.email}">${contacto.email}</a>
     </div>
@@ -53,14 +68,14 @@ function header(active, prefix) {
   <div class="container">
     <a class="brand" href="${prefix}index.html" aria-label="Parkinson Chile, ir al inicio">
       ${logo(prefix)}
-      <span class="brand__text"><strong>PARKINSON CHILE</strong><small>Entender más. Vivir mejor.</small></span>
+      <span class="brand__text"><strong>PARKINSON CHILE</strong><small>${LEMA}</small></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
       <span class="ico-open">${icon.menu}</span><span class="ico-close" style="display:none">${icon.close}</span><span class="label">Menú</span>
     </button>
     <nav class="main-nav" id="menu-principal" aria-label="Menú principal">
       ${links}
-      <a class="btn btn--primary" href="${prefix}descargas.html"${active === "descargas" ? ' aria-current="page"' : ""}>${icon.download}Descargas</a>
+      <a class="btn btn--primary" href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>`;
@@ -71,6 +86,16 @@ function footer(prefix) {
   const secs = secciones.map((s) => `<li><a href="${prefix}${s.file}">${esc(s.label)}</a></li>`).join("");
   const dls = descargas.filter((d) => d.destacado).map((d) => `<li><a href="${prefix}descargas/${d.id}.pdf" download>${esc(d.title)} (PDF)</a></li>`).join("");
   return `
+<section class="contact-band" id="contacto" aria-labelledby="contacto-t">
+  <div class="container">
+    <div>
+      <h2 id="contacto-t">¿Tienes una duda o quieres colaborar?</h2>
+      <p>Escríbenos y te responderemos. También puedes sugerir una actualización de la guía.</p>
+      <a class="btn btn--light" href="${contacto.formulario}" target="_blank" rel="noopener">Abrir formulario de contacto${icon.arrow}</a>
+    </div>
+    <p class="contact-band__note">${icon.info}<span>No podemos responder consultas médicas individuales. Ante síntomas nuevos o urgencias, consulta a tu equipo de salud o llama a <a href="tel:6003607777">Salud Responde 600 360 7777</a>.</span></p>
+  </div>
+</section>
 <aside class="disclaimer" aria-label="Aviso importante">
   <div class="container">${icon.heart}<p><strong>Parkinson Chile es una guía educativa.</strong> La información de este sitio no reemplaza la evaluación, el diagnóstico ni las indicaciones de un médico u otro profesional de la salud.</p></div>
 </aside>
@@ -78,16 +103,16 @@ function footer(prefix) {
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand">${logo(prefix)}<div><strong>PARKINSON CHILE</strong><span>Entender más. Vivir mejor.</span></div></div>
-        <p>Guía informativa, independiente y sin fines de lucro para personas que viven con Parkinson en Chile, sus familias y quienes las acompañan.</p>
+        <div class="footer-brand">${logo(prefix)}<div><strong>PARKINSON CHILE</strong><span>${LEMA}</span></div></div>
+        <p>Corporación sin fines de lucro creada por personas con Parkinson y sus cuidadores, para personas con Parkinson y sus cuidadores en Chile.</p>
       </div>
-      <div><h3>La guía</h3><ul><li><a href="${prefix}hoja-de-ruta.html">Hoja de ruta: recién diagnosticados</a></li>${secs}</ul></div>
+      <div><h3>La guía</h3><ul><li><a href="${prefix}recien-diagnosticado.html">¿Te diagnosticaron Parkinson?</a></li>${secs}</ul></div>
       <div><h3>Descargas</h3><ul>${dls}<li><a href="${prefix}descargas.html">Ver todas las descargas</a></li></ul></div>
       <div><h3>Contacto</h3><ul>
         <li><a href="mailto:${contacto.email}">${contacto.email}</a></li>
         <li><a href="tel:${contacto.telefonoHref}">${contacto.telefono}</a></li>
         <li><a href="${contacto.whatsapp}" target="_blank" rel="noopener">Escribir por WhatsApp</a></li>
-        <li><a href="${prefix}quienes-somos.html#contacto">Formas de colaborar</a></li>
+        <li><a href="${contacto.formulario}" target="_blank" rel="noopener">Formulario de contacto</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">

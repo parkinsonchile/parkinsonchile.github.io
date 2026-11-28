@@ -1,5 +1,5 @@
 import * as C from "./contenido.mjs";
-import { page, pageHero, withToc, block, cards, downloadCard, pager, icon, esc, pad, extLink } from "./layout.mjs";
+import { page, pageHero, withToc, block, cards, downloadCard, pager, icon, esc, pad, extLink, foto, LEMA } from "./layout.mjs";
 
 const HOME = ["Inicio", "index.html"];
 const sec = (id) => C.secciones.find((s) => s.id === id);
@@ -8,9 +8,9 @@ const sec = (id) => C.secciones.find((s) => s.id === id);
 // INICIO
 // =============================================================
 function inicio() {
+  const B = C.inicioBienvenida;
   const topics = C.secciones.map((s, i) => `
-    <a class="topic" href="${s.file}">
-      <span class="topic__img${s.img ? "" : " topic__img--logo"}">${s.img ? `<img src="assets/img/${s.img}" alt="" width="640" height="360" loading="lazy">` : `<img src="assets/img/brand-tree.svg" alt="">`}</span>
+    <a class="topic topic--plain" href="${s.file}">
       <span class="topic__body">
         <span class="topic__num">Sección ${pad(i + 1)} · ${esc(s.kicker)}</span>
         <h3>${esc(s.label)}</h3>
@@ -19,68 +19,52 @@ function inicio() {
       </span>
     </a>`).join("");
 
-  const paths = [
-    { ico: icon.compass, title: "Me acaban de diagnosticar", copy: "Una hoja de ruta con lo que conviene hacer la primera semana, el primer mes y el primer año.",
-      steps: [["Primera semana: respirar y ordenar", "hoja-de-ruta.html#semana"], ["Primer mes: activar tus derechos", "hoja-de-ruta.html#mes"], ["Primeros meses: armar tu equipo", "hoja-de-ruta.html#trimestre"]] },
-    { ico: icon.users, title: "Acompaño a alguien", copy: "Para familiares y personas cuidadoras que quieren ayudar mejor.",
-      steps: [["Síntomas: mucho más que temblor", "que-es-el-parkinson.html#sintomas"], ["Vida diaria y autonomía", "vivir-con-parkinson.html#vida-diaria"], ["Derechos y trámites", "parkinson-en-chile.html#derechos"]] },
-    { ico: icon.pin, title: "Busco atención en Chile", copy: "Dónde consultar, qué cubre el sistema y con quién conectarse.",
-      steps: [["Ruta práctica de atención", "parkinson-en-chile.html#ruta"], ["Centros médicos en Chile", "parkinson-en-chile.html#centros"], ["Grupos de pacientes por región", "parkinson-en-chile.html#grupos"]] },
+  const starts = [
+    { eyebrow: "Empieza aquí", title: "Me acaban de diagnosticar", feature: true, links: [["Recién diagnosticado", "recien-diagnosticado.html"], ["Apoyos en Chile", "parkinson-en-chile.html"]] },
+    { eyebrow: "Familia", title: "Cuido a alguien con Parkinson", links: [["Qué es el Parkinson", "que-es-el-parkinson.html"], ["Vida diaria", "vivir-con-parkinson.html#vida-diaria"]] },
+    { eyebrow: "Red de apoyo", title: "Busco centros y comunidad", links: [["Servicios médicos", "parkinson-en-chile.html#centros"], ["Dónde informarse", "donde-informarse.html"]] },
   ].map((p) => `
-    <article class="path">
-      <span class="path__icon">${p.ico}</span>
+    <article class="start${p.feature ? " start--feature" : ""}">
+      <span class="start__eyebrow">${esc(p.eyebrow)}</span>
       <h3>${esc(p.title)}</h3>
-      <p>${esc(p.copy)}</p>
-      <ol>${p.steps.map((s) => `<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join("")}</ol>
+      <ul>${p.links.map((l) => `<li><a href="${l[1]}">${esc(l[0])}${icon.arrow}</a></li>`).join("")}</ul>
     </article>`).join("");
 
+  // Botones verdes: se activan solos cuando se completa el enlace en contenido.mjs (contacto.*)
+  const tile = (title, desc, url, falta) => url
+    ? `<a class="tile" href="${esc(url)}" target="_blank" rel="noopener"><strong>${esc(title)}</strong><span>${esc(desc)}</span></a>`
+    : `<div class="tile tile--off"><strong>${esc(title)}</strong><span>Próximamente</span>${falta && C.PROTOTIPO ? `<span class="pending">${esc(falta)}</span>` : ""}</div>`;
+  const tiles = [
+    tile("Novedades", "Síguenos en Instagram", C.contacto.instagram, "Falta el enlace de Instagram"),
+    tile("Hazte parte de esta comunidad", "Aportes y socios", C.contacto.hazteParte, ""),
+    tile("Apoya emprendimientos de enfermos y cuidadores", "Conoce sus proyectos", C.contacto.emprendimientos, "Falta la página de emprendimientos"),
+  ].join("");
+
+  const destacados = C.descargas.filter((d) => d.destacado);
   const body = `
-<section class="home-hero">
-  <div class="container home-hero__grid">
-    <div>
-      <span class="eyebrow eyebrow--pill">Guía práctica para Chile</span>
-      <h1>Guía del Parkinson en Chile</h1>
-      <p class="motto">Entender más. Vivir mejor.</p>
-      <p class="lead">Información clara, práctica y confiable para personas que viven con Parkinson, sus familias y quienes las acompañan: desde qué es la enfermedad hasta cómo orientarse en el sistema de salud chileno.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="hoja-de-ruta.html">Me acaban de diagnosticar${icon.arrow}</a>
-        <a class="btn btn--ghost" href="que-es-el-parkinson.html">Entender qué es el Parkinson</a>
-      </div>
-    </div>
-    <div class="home-hero__media">
-      <img src="assets/img/tema-consulta.jpg" alt="Hombre de unos 55 años conversando con su médico en una consulta" width="1400" height="788">
-      <div class="home-hero__badge"><span class="ico">${icon.shield}</span><span><strong>Parkinson es GES Nº 62</strong><small>Garantías para personas en Fonasa e Isapres</small></span></div>
+<section class="welcome">
+  <div class="container">
+    ${foto(C.fotos.portada, { cls: "welcome__photo", w: 1600, h: 500, lazy: false })}
+    <div class="welcome__text">
+      <h1>${esc(B.titulo)}</h1>
+      <p class="lead">${esc(B.bajada)}</p>
+      <a class="btn btn--primary btn--big" href="vivir-con-parkinson.html">${esc(B.boton)}${icon.arrow}</a>
     </div>
   </div>
 </section>
 
 <section class="section section--tight">
   <div class="container">
-    <div class="section-head"><div><span class="eyebrow">Para orientarse</span><h2>¿Por dónde empiezo?</h2><p>Elige la situación que más se parece a la tuya y sigue los pasos en orden.</p></div></div>
-    <div class="paths">${paths}</div>
+    <div class="section-head"><div><h2>¿Por dónde empiezo?</h2><p>Elige la opción que mejor te describe.</p></div></div>
+    <div class="starts">${starts}</div>
+    <div class="tiles">${tiles}</div>
   </div>
 </section>
 
 <section class="section section--mint" id="temas">
   <div class="container">
-    <div class="section-head"><div><span class="eyebrow">La guía completa</span><h2>${["Cero","Una","Dos","Tres","Cuatro","Cinco","Seis","Siete"][C.secciones.length]} secciones, un recorrido</h2><p>Cada sección tiene su propia página, con un índice para ir directo al tema que buscas.</p></div></div>
+    <div class="section-head"><div><span class="eyebrow">La guía completa</span><h2>${["Cero", "Una", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete"][C.secciones.length]} secciones, un recorrido</h2><p>Cada sección tiene su propia página, con un índice para ir directo al tema que buscas.</p></div></div>
     <div class="topics">${topics}</div>
-  </div>
-</section>
-
-<section class="section section--deep">
-  <div class="container ges-band">
-    <div>
-      <span class="eyebrow" style="color:var(--lime)">Atención en Chile</span>
-      <p class="ges-band__num">GES <small>Nº</small> 62</p>
-      <h2>El Parkinson tiene garantías exigibles</h2>
-      <p style="color:#cfe7dc">Para personas beneficiarias de Fonasa e Isapres. Conocerlas te permite exigir acceso, plazos y protección financiera.</p>
-      <div class="btn-row mt">
-        <a class="btn btn--lime" href="parkinson-en-chile.html#ges">Ver cómo activarlo${icon.arrow}</a>
-        <a class="btn btn--ghost-light" href="descargas/ges-62.pdf" download>${icon.download}Guía GES en PDF</a>
-      </div>
-    </div>
-    <div class="guarantees">${C.ges.garantias.map((g) => `<div class="guarantee"><strong>${esc(g[0])}</strong><p>${esc(g[1])}</p></div>`).join("")}</div>
   </div>
 </section>
 
@@ -90,7 +74,7 @@ function inicio() {
       <div><span class="eyebrow">Para imprimir y llevar</span><h2>Descargas útiles</h2><p>Las guías detalladas están en PDF para leerlas con calma, imprimirlas o compartirlas con tu equipo de salud.</p></div>
       <a class="btn btn--ghost" href="descargas.html">Ver todas (${C.descargas.length})${icon.arrow}</a>
     </div>
-    <div class="downloads downloads--4">${C.descargas.filter((d) => d.destacado).map((d, i) => downloadCard(d.id, i === 0)).join("")}</div>
+    <div class="downloads">${destacados.map((d, i) => downloadCard(d.id, i === 0)).join("")}</div>
   </div>
 </section>
 
@@ -98,10 +82,10 @@ function inicio() {
   <div class="container about-teaser">
     <div>
       <span class="eyebrow">Quiénes somos</span>
-      <h2>Una guía creada desde Chile, desde la experiencia</h2>
+      <h2>${LEMA}</h2>
       <blockquote class="quote">“Que ninguna persona tenga que enfrentar sola el Parkinson.”</blockquote>
-      <p class="muted">Parkinson Chile es un proyecto independiente y sin fines de lucro, formado el 3 de agosto de 2023 por Diego Figueroa y Andrés Vielva para compartir conocimiento, generar comunidad y facilitar el acceso a recursos confiables.</p>
-      <div class="btn-row mt"><a class="btn btn--primary" href="quienes-somos.html">Conocer el proyecto${icon.arrow}</a><a class="btn btn--ghost" href="quienes-somos.html#contacto">Contáctanos</a></div>
+      <p class="muted">${esc(C.quienesSomosTexto.corporacion)}</p>
+      <div class="btn-row mt"><a class="btn btn--primary" href="quienes-somos.html">Conocer quiénes somos${icon.arrow}</a><a class="btn btn--ghost" href="#contacto">Contáctanos</a></div>
     </div>
     <div class="founders">
       <div class="founder"><img src="assets/img/diego-figueroa.jpg" alt="Diego Figueroa" width="128" height="128" loading="lazy"><strong>Diego Figueroa</strong><span>Presidente</span></div>
@@ -109,42 +93,38 @@ function inicio() {
     </div>
   </div>
 </section>`;
-  return page({ title: "", description: "Guía clara, práctica y confiable sobre el Parkinson en Chile: qué es, diagnóstico, tratamiento, GES Nº 62, derechos, centros y recursos.", active: "inicio", body });
+  return page({ title: "", description: "Comunidad creada por personas con Parkinson y sus cuidadores, para personas con Parkinson y sus cuidadores en Chile: información confiable, apoyo y redes.", active: "inicio", body });
 }
 
 // =============================================================
 // 1 · QUIÉNES SOMOS
 // =============================================================
 function quienesSomos() {
+  const Q = C.quienesSomosTexto;
   const verbs = [["Informar", "Información clara y confiable para comprender mejor la enfermedad y tomar decisiones informadas."], ["Orientar", "Ayudar a encontrar el camino dentro del sistema de salud chileno: GES, red de atención, derechos y beneficios."], ["Conectar", "Acercar personas, grupos de pacientes, profesionales y organizaciones de Chile y el mundo."], ["Incidir", "Visibilizar las necesidades de las personas con Parkinson y sus familias."]];
   const content = [
     block("origen", 1, "Nuestro origen", "", `
       <div class="cards cards--2">
-        <div class="card card--mint"><h3>Una guía creada desde Chile</h3><p>Parkinson Chile es una guía informativa, independiente y sin fines de lucro, creada para entregar información confiable, clara y útil a todas las personas que viven con Parkinson y a sus familias en Chile.</p></div>
-        <div class="card"><h3>Desde agosto de 2023</h3><p>El proyecto fue formado el 3 de agosto de 2023 por Diego Figueroa y Andrés Vielva, con el objetivo de compartir conocimiento, generar comunidad y facilitar el acceso a recursos confiables sobre el Parkinson en Chile y en el mundo.</p></div>
+        <div class="card card--mint"><h3>Una corporación sin fines de lucro</h3><p>${esc(Q.corporacion)}</p></div>
+        <div class="card"><h3>Desde agosto de 2023</h3><p>${esc(Q.origen)}</p></div>
       </div>
+      <div class="gallery mt">${C.fotos.galeria.map((f) => foto(f, { w: 800, h: 600 })).join("")}</div>
       <div class="founders mt-l" style="max-width:560px">
         <div class="founder"><img src="assets/img/diego-figueroa.jpg" alt="Diego Figueroa" width="128" height="128" loading="lazy"><strong>Diego Figueroa</strong><span>Presidente</span></div>
         <div class="founder"><img src="assets/img/andres-vielva.jpg" alt="Andrés Vielva" width="128" height="128" loading="lazy"><strong>Andrés Vielva</strong><span>Vicepresidente</span></div>
       </div>`),
-    block("mision-vision", 2, "Misión y visión", "Una comunidad construida desde la experiencia, la comprensión y el apoyo mutuo.", `
-      <div class="cards cards--2">
-        <article class="callout"><p class="eyebrow">Nuestra misión</p><h3>Acompañarnos y ayudarnos mutuamente</h3><p>Acompañarnos, escucharnos y ayudarnos mutuamente, generando una comunidad en la que cada integrante pueda sentirse comprendido por personas que conocen, desde su propia experiencia, lo que significa vivir con esta enfermedad.</p></article>
-        <article class="card card--mint"><span class="card__tag">Visión</span><h3>Que ninguna persona enfrente sola el Parkinson</h3><p>Construir una comunidad cercana, respetuosa y solidaria, donde ninguna persona tenga que enfrentar sola las dudas, temores, cambios y desafíos asociados al Parkinson.</p></article>
+    block("mision-vision", 2, "Misión, visión y hacia dónde vamos", "Una comunidad construida desde la experiencia, la comprensión y el apoyo mutuo.", `
+      <div class="cards cards--3">
+        <article class="callout"><p class="eyebrow">Misión</p><p>${esc(Q.mision)}</p></article>
+        <article class="card card--mint"><span class="card__tag">Visión</span><p>${esc(Q.vision)}</p></article>
+        <article class="card card--sand"><span class="card__tag">¿Hacia dónde vamos?</span><p>${esc(Q.haciaDonde)}</p></article>
       </div>`),
-    block("proposito", 3, "Qué hacemos", "Nuestro propósito editorial se resume en cuatro verbos.", cards(verbs, { cols: 4, numbered: true })),
-    block("contacto", 4, "Contacto", "Si deseas proponer información, advertir una actualización o colaborar con Parkinson Chile, escríbenos o llámanos. Queremos escucharte.", `
-      <div class="contact-grid">
-        <a class="contact-card" href="mailto:${C.contacto.email}"><span class="ico">${icon.mail}</span><small>Correo electrónico</small><strong>${C.contacto.email}</strong></a>
-        <a class="contact-card" href="tel:${C.contacto.telefonoHref}"><span class="ico">${icon.phone}</span><small>Teléfono</small><strong>${C.contacto.telefono}</strong></a>
-        <a class="contact-card" href="${C.contacto.whatsapp}" target="_blank" rel="noopener"><span class="ico">${icon.whatsapp}</span><small>WhatsApp</small><strong>Escribir un mensaje</strong></a>
-      </div>
-      <div class="note mt">${icon.info}<p><strong>Importante:</strong> no podemos responder consultas médicas individuales. Ante síntomas nuevos o urgencias, consulta a tu equipo de salud o llama a Salud Responde: 600 360 7777.</p></div>`),
+    block("proposito", 3, "Qué hacemos", "Nuestro propósito se resume en cuatro verbos.", cards(verbs, { cols: 4, numbered: true })),
   ].join("");
-  const body = pageHero({ crumbs: [HOME, ["Quiénes somos"]], eyebrow: "Sección 01 · Conocernos", title: "Quiénes somos", lead: "Un proyecto nacido de la experiencia y el compromiso. Porque la información también es una forma de cuidado.", img: "tema-vida.jpg", alt: "Pareja de unos 55 años preparando una ensalada en su terraza" })
-    + withToc([["origen", "Nuestro origen"], ["mision-vision", "Misión y visión"], ["proposito", "Qué hacemos"], ["contacto", "Contacto"]], [], content)
+  const body = pageHero({ crumbs: [HOME, ["Quiénes somos"]], eyebrow: "Sección 01 · Conocernos", title: "Quiénes somos", lead: "Una comunidad creada por personas con Parkinson y sus cuidadores, para personas con Parkinson y sus cuidadores.", img: "tema-vida.jpg", alt: "Pareja de unos 55 años preparando una ensalada en su terraza" })
+    + withToc([["origen", "Nuestro origen"], ["mision-vision", "Misión y visión"], ["proposito", "Qué hacemos"]], [], content)
     + pager("quienes-somos");
-  return page({ title: "Quiénes somos", description: "Parkinson Chile: origen, fundadores, misión, visión y contacto.", active: "quienes-somos", body });
+  return page({ title: "Quiénes somos", description: "Parkinson Chile: corporación sin fines de lucro. Origen, fundadores, misión, visión y hacia dónde vamos.", active: "quienes-somos", body });
 }
 
 // =============================================================
@@ -184,17 +164,7 @@ function queEs() {
         <p>También puede aparecer en personas laboral y familiarmente activas. Comparte los síntomas centrales, pero exige considerar trabajo, familia, planificación y, en algunos casos, asesoría genética. <strong style="color:var(--lime)">Parkinson no es sinónimo de vejez.</strong></p>
       </div>`),
     block("quien-trata", 4, "¿Qué médico trata el Parkinson?", "La atención especializada permite confirmar el diagnóstico y ajustar el manejo a cada persona.", `
-      <div class="cards cards--2">
-        <article class="card card--mint"><span class="card__tag">Médico principal</span><h3>Neurólogo/a</h3><p>Diagnostica, indica tratamientos y controla la evolución. Idealmente, un neurólogo especialista en trastornos del movimiento, con experiencia específica en Parkinson. El cuidado puede sumar kinesiología, fonoaudiología y terapia ocupacional.</p></article>
-        <article class="card"><h3>Más información confiable</h3>
-          <ul class="dots">
-            <li>${extLink("Parkinson’s Foundation en español", "https://www.parkinson.org/espanol")}</li>
-            <li>${extLink("OMS: datos sobre Parkinson", "https://www.who.int/es/news-room/fact-sheets/detail/parkinson-disease")}</li>
-            <li>${extLink("Minsal · GES Nº 62", "https://auge.minsal.cl/problemasdesalud/index/62")}</li>
-            <li>${extLink("Buscar especialista (MDS)", "https://www.movementdisorders.org/")}</li>
-          </ul>
-        </article>
-      </div>`),
+      <article class="card card--mint"><span class="card__tag">Médico principal</span><h3>Neurólogo/a</h3><p>Diagnostica, indica tratamientos y controla la evolución. Idealmente, un neurólogo especialista en trastornos del movimiento, con experiencia específica en Parkinson. El cuidado puede sumar kinesiología, fonoaudiología y terapia ocupacional.</p></article>`),
     block("mitos", 5, "Mitos que conviene dejar atrás", "", `<div class="myths">${C.mitos.map((m) => `<article class="myth"><p class="myth__m"><b>Mito</b>${esc(m[0])}</p><p class="myth__r"><b>Realidad</b>${esc(m[1])}</p></article>`).join("")}</div>
       <p class="source-note">Fuentes: OMS, NINDS, Parkinson’s Foundation, Minsal GES 62 y Movement Disorder Society. Consultadas en ${C.REVISION}.</p>`),
   ].join("");
@@ -209,24 +179,23 @@ function queEs() {
 // =============================================================
 function diagnostico() {
   const content = [
-    block("clinico", 1, "¿Qué significa “diagnóstico clínico”?", "El neurólogo integra varias piezas; ninguna se interpreta de manera aislada.", cards(C.diagnosticoPiezas, { cols: 3, variant: (i) => (i === 1 ? "sand" : "mint") })),
-    block("proceso", 2, "Cómo se llega al diagnóstico", "El recorrido puede variar según la persona y los hallazgos de la consulta.", `<ol class="steps">${C.diagnosticoPasos.map((p) => `<li><strong>${esc(p[0])}</strong><p>${esc(p[1])}</p></li>`).join("")}</ol>
-      <a class="card card--link card--mint mt" href="hoja-de-ruta.html"><span class="card__tag">¿Ya tienes el diagnóstico?</span><h3>Sigue tu hoja de ruta</h3><p>Qué hacer la primera semana, el primer mes y el primer año: GES, equipo de salud, trabajo y familia.</p><span class="go">Ver mi hoja de ruta${icon.arrow}</span></a>`),
-    block("examenes", 3, "Exámenes complementarios: para qué sirven", "Se solicitan según el caso. En una presentación típica, pueden no ser necesarios.", `
+    block("proceso", 1, "Cómo se llega al diagnóstico", "El recorrido puede variar según la persona y los hallazgos de la consulta.", `<ol class="steps">${C.diagnosticoPasos.map((p) => `<li><strong>${esc(p[0])}</strong><p>${esc(p[1])}</p></li>`).join("")}</ol>
+      <a class="card card--link card--mint mt" href="recien-diagnosticado.html"><span class="card__tag">¿Ya tienes el diagnóstico?</span><h3>¿Te diagnosticaron Parkinson?</h3><p>No estás solo. Cuatro pasos para empezar: infórmate, conoce tu Parkinson, prepárate y suma pequeños hábitos.</p><span class="go">Empieza aquí${icon.arrow}</span></a>`),
+    block("examenes", 2, "Exámenes complementarios: para qué sirven", "Se solicitan según el caso. En una presentación típica, pueden no ser necesarios.", `
       ${cards(C.examenes, { cols: 3 })}
       <div class="note mt">${icon.info}<p>La pregunta útil es: <strong>“¿Este examen cambiará el diagnóstico o la conducta?”</strong></p></div>`),
-    block("quien", 4, "¿Quién diagnostica y cuándo pedir otra opinión?", "", `
+    block("quien", 3, "¿Quién diagnostica y cuándo pedir otra opinión?", "", `
       <div class="cards cards--2">
         <article class="card card--mint"><span class="card__tag">Neurólogo</span><h3>Diagnostica y coordina</h3><p>Puede diagnosticar, indicar tratamiento y coordinar el seguimiento. La medicina general o familiar suele ser la puerta de entrada y deriva cuando corresponde. El especialista en movimiento es un neurólogo con formación y experiencia específica en Parkinson y trastornos relacionados.</p></article>
         <article class="card card--sand"><span class="card__tag">Segunda opinión</span><h3>Cuándo conviene</h3><ul>${C.segundaOpinion.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></article>
       </div>`),
-    block("preparar", 5, "Preparar bien la consulta", "Llevar información concreta facilita que el profesional reconozca patrones.", `
+    block("preparar", 4, "Preparar bien la consulta", "Llevar información concreta facilita que el profesional reconozca patrones.", `
       <div class="card"><ul class="checks checks--two">${C.checklistConsulta.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
       <div class="note mt">${icon.alert}<p><strong>No suspendas ni inicies medicamentos para “probar” el diagnóstico</strong> sin indicación médica.</p></div>
       <div class="downloads mt">${downloadCard("preparar-la-consulta", true)}</div>`),
   ].join("");
   const body = pageHero({ crumbs: [HOME, ["Diagnóstico"]], eyebrow: "Sección 03 · Detectar", title: "Diagnóstico: comprender el proceso", lead: "No existe una prueba única que confirme Parkinson. La evaluación clínica reúne historia, examen neurológico y evolución.", img: "lamina-14.jpg", alt: "Paciente de unos 55 años conversando con su neurólogo, acompañado por su pareja", keyidea: "El diagnóstico puede afinarse con el tiempo." })
-    + withToc([["clinico", "Diagnóstico clínico"], ["proceso", "Cómo se llega"], ["examenes", "Exámenes"], ["quien", "Quién diagnostica"], ["preparar", "Preparar la consulta"]], ["preparar-la-consulta"], content)
+    + withToc([["proceso", "Cómo se llega"], ["examenes", "Exámenes"], ["quien", "Quién diagnostica"], ["preparar", "Preparar la consulta"]], ["preparar-la-consulta"], content)
     + pager("diagnostico");
   return page({ title: "Diagnóstico", description: "Cómo se diagnostica el Parkinson, para qué sirven los exámenes, cuándo pedir otra opinión y cómo preparar la consulta.", active: "diagnostico", body });
 }
@@ -256,8 +225,9 @@ function vivir() {
       ${cards(C.tratamientoObjetivos, { cols: 3, variant: "sand" })}
       <h3 class="mt-l">Cuatro pilares que trabajan juntos</h3>
       ${cards(C.pilares, { cols: 2, numbered: true, variant: "mint" })}
-      <h3 class="mt-l">Una persona al centro, un equipo alrededor</h3>
-      ${cards(C.equipo, { cols: 3 })}`),
+      <h3 class="mt-l">Equipo de apoyo</h3>
+      ${cards(C.equipo, { cols: 4 })}
+      <div class="note mt">${icon.info}<p>Para referirte a otras especialidades (por ejemplo, broncopulmonar, gastroenterología o fisiatría), consulta a tu neurólogo de cabecera.</p></div>`),
     resumenFicha("medicamentos", 2, "medicamentos"),
     resumenFicha("ejercicio", 3, "ejercicio", `<div class="callout mt"><p class="eyebrow">Referencia semanal</p><h3>150 minutos de actividad</h3><p>Meta adaptable de actividad moderada a vigorosa, distribuida según condición física, síntomas y seguridad. Comienza desde tu nivel real y aumenta gradualmente.</p></div>`, C.ilustraciones),
     resumenFicha("alimentacion", 4, "alimentacion", "", C.ilustraciones),
@@ -301,38 +271,33 @@ function avanzados() {
   const content = [
     block("vistazo", 1, "De un vistazo", "Las tres técnicas actúan sobre circuitos cerebrales del movimiento, pero de forma muy distinta.", compare + `<div class="note mt">${icon.info}<p>Ninguna detiene la progresión del Parkinson. La indicación depende de los síntomas, la respuesta a medicamentos, la evaluación de un equipo especializado y la disponibilidad en Chile.</p></div>`),
     block("detalle", 2, "Cada tratamiento en detalle", "Elige una técnica para ver cómo funciona, cuándo se evalúa, fortalezas y límites.", `<div class="tabs" data-tabs data-tabs-hash><div class="tabs__list" role="tablist" aria-label="Tratamientos avanzados">${tabs}</div>${panels}</div>`),
-    block("en-chile", 3, "¿Dónde se realizan en Chile?", "", `<a class="card card--link" href="parkinson-en-chile.html#centros"><h3>Centros con experiencia informada en DBS</h3><p>Programas públicos y privados, equipos referentes y actividad informada, con fecha y fuente.</p><span class="go">Ver centros en Chile${icon.arrow}</span></a>`),
+    block("en-chile", 3, "¿Dónde se realizan en Chile?", "", `<a class="card card--link" href="parkinson-en-chile.html#centros"><h3>Centros de salud en Chile</h3><p>Algunos centros que conocemos y recomendamos. Consulta con tu neurólogo si alguno de estos tratamientos podría ser para ti.</p><span class="go">Ver centros de salud${icon.arrow}</span></a>`),
   ].join("");
   const body = pageHero({ crumbs: [HOME, ["Vivir con Parkinson", "vivir-con-parkinson.html"], ["Tratamientos avanzados"]], eyebrow: "Vivir con Parkinson · Tratamientos avanzados", title: "DBS, HIFU y RF", lead: "Qué son, en qué se diferencian y qué conviene saber antes de conversarlo con el equipo tratante.", img: "tema-consulta.jpg", alt: "Persona adulta conversando con su médico sobre alternativas de tratamiento", keyidea: "Son opciones para personas cuidadosamente seleccionadas, no una cura." })
     + withToc([["vistazo", "De un vistazo"], ["detalle", "Cada tratamiento"], ["en-chile", "Dónde en Chile"]], ["tratamientos-avanzados"], content)
-    + `<div class="container"><nav class="pager" aria-label="Volver"><a class="prev" href="vivir-con-parkinson.html"><small>Volver a</small><strong>${icon.arrowLeft}Vivir con Parkinson</strong></a><a class="next" href="parkinson-en-chile.html"><small>Siguiente sección</small><strong>Parkinson en Chile${icon.arrow}</strong></a></nav></div>`;
+    + `<div class="container"><nav class="pager" aria-label="Volver"><a class="prev" href="vivir-con-parkinson.html"><small>Volver a</small><strong>${icon.arrowLeft}Vivir con Parkinson</strong></a><a class="next" href="parkinson-en-chile.html"><small>Siguiente sección</small><strong>Apoyos en Chile${icon.arrow}</strong></a></nav></div>`;
   return page({ title: "Tratamientos avanzados: DBS, HIFU y RF", description: "Estimulación cerebral profunda (DBS), ultrasonido focalizado (HIFU) y radiofrecuencia (RF): cómo funcionan, cuándo se evalúan, fortalezas y límites.", active: "vivir-con-parkinson", body });
 }
 
 // =============================================================
-// 5 · PARKINSON EN CHILE
+// 5 · APOYOS EN CHILE
 // =============================================================
 function chile() {
   const rows = (arr) => arr.map((r) => `<li><strong>${esc(r[0])}:</strong> ${esc(r[1])}</li>`).join("");
-  const centros = C.centrosChile.map((c) => `
-    <tr data-group="${c.sector === "Público" ? "publico" : "privado"}">
-      <td data-label="Sector"><span class="pill ${c.sector === "Público" ? "pill--pub" : "pill--priv"}">${c.sector}</span></td>
-      <td data-label="Centro"><strong>${c.url ? `<a href="${c.url}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</strong><small>${esc(c.place)}</small></td>
-      <td data-label="Equipo referente">${esc(c.team)}</td>
-      <td data-label="Actividad DBS informada">${esc(c.dbs)}</td>
-    </tr>`).join("");
-  const grupos = C.gruposPacientes.map((g) => `
-    <tr><td data-label="Región"><strong>${esc(g.region)}</strong></td><td data-label="Organización o red">${esc(g.name)}</td><td data-label="Cómo ubicarla">${g.url ? `<a href="${g.url}" target="_blank" rel="noopener">${esc(g.route)}</a>` : esc(g.route)}</td></tr>`).join("");
+  const G = C.gesTexto;
+  const CS = C.centrosSalud;
+  const igChile = C.instagram.flatMap((g) => g.accounts).filter((a) => a.region === "Chile");
 
   const content = [
-    block("ges", 1, "Parkinson es GES Nº 62", "Garantías exigibles para personas beneficiarias de Fonasa e Isapres.", `
+    block("ges", 1, "Cobertura y acceso a salud (GES 62)", G.intro, `
+      <p class="lead-p">${esc(G.detalle)}</p>
       ${cards(C.ges.garantias, { cols: 4, variant: "mint" })}
       <div class="cards cards--2 mt">
         <div class="card"><h3>Qué garantiza</h3><ul class="dots">${rows(C.ges.queGarantiza)}</ul></div>
         <div class="card"><h3>Cómo activarlo</h3><ul class="dots">${rows(C.ges.activar)}</ul></div>
       </div>
       <div class="callout mt"><p class="eyebrow">Si no cumplen un plazo</p><ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${C.ges.plazos.map((p) => `<li style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)"><strong style="color:#fff">${esc(p[0])}</strong><p style="color:#cfe7dc">${esc(p[1])}</p></li>`).join("")}</ol></div>
-      <div class="downloads mt">${downloadCard("ges-62", true)}<a class="card card--link" href="hoja-de-ruta.html#mes"><h3>¿Recién diagnosticado?</h3><p>Sigue los pasos para activar el GES con Fonasa o tu Isapre, en orden.</p><span class="go">Ver la hoja de ruta${icon.arrow}</span></a></div>`),
+      <div class="downloads mt">${downloadCard("ges-62", true)}<a class="card card--link" href="${G.superintendencia}" target="_blank" rel="noopener"><span class="card__tag">Superintendencia de Salud</span><h3>Conoce en detalle cómo funciona el GES para la enfermedad de Parkinson</h3><span class="go">Ir al sitio oficial${icon.ext}</span></a></div>`),
     block("ruta", 2, "Ruta práctica de atención", "Desde la primera consulta hasta el seguimiento: saber qué sigue reduce incertidumbre.", `
       <ol class="steps">${C.ruta.map((p) => `<li><strong>${esc(p[0])}</strong><p>${esc(p[1])}</p></li>`).join("")}</ol>
       <div class="cards cards--2 mt">${C.rutaDetalle.slice(0, 2).map((s) => `<div class="card"><h3>${esc(s[0])}</h3><ul class="dots">${rows(s[1])}</ul></div>`).join("")}</div>
@@ -349,34 +314,70 @@ function chile() {
       <div class="downloads mt">${downloadCard("derechos-y-tramites", true)}</div>
       <h3 class="mt-l">Dónde preguntar</h3>
       ${cards(C.dondePreguntar, { cols: 3 })}`),
-    block("centros", 4, "Centros médicos con experiencia en DBS", "Principales programas públicos y privados con experiencia informada en estimulación cerebral profunda.", `
-      <div class="filters" role="group" aria-label="Filtrar centros" data-filter-for="tabla-centros">
-        <button type="button" data-value="todos" aria-pressed="true">Todos (${C.centrosChile.length})</button>
-        <button type="button" data-value="publico" aria-pressed="false">Públicos</button>
-        <button type="button" data-value="privado" aria-pressed="false">Privados</button>
+    block("centros", 4, "Centros de salud", "Una atención integral", `
+      ${CS.parrafos.map((p) => `<p class="lead-p">${esc(p)}</p>`).join("")}
+      <div class="cards cards--3">${CS.lista.map((l) => `<a class="card card--link card--mint" href="${l[1]}" target="_blank" rel="noopener"><h3>${esc(l[0])}</h3><p>${esc(l[1].replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</p><span class="go">Visitar sitio${icon.ext}</span></a>`).join("")}</div>`),
+    block("redes", 5, "Redes de apoyo", "Nadie acompaña mejor que quien vive lo mismo.", `
+      ${C.PROTOTIPO ? `<p>${pendingTag(true)} <span class="small muted">Sección armada con material existente: confirmar qué redes mostrar.</span></p>` : ""}
+      <div class="cards cards--2">
+        <div class="card card--mint"><h3>Comunidad Parkinson Chile</h3><p>Formamos vínculos para acompañarnos, escucharnos y ayudarnos. Escríbenos para conocer las actividades de la comunidad.</p><a class="steplink" href="${C.contacto.whatsapp}" target="_blank" rel="noopener">Escribir por WhatsApp${icon.arrow}</a></div>
+        <div class="card"><h3>Grupos en Facebook</h3><p>Grupos como “Parkinson Chile” o “Life with Parkinson” reúnen a personas con Parkinson y sus familias para compartir experiencias y datos prácticos.</p></div>
       </div>
-      <div class="table-wrap"><table class="data" id="tabla-centros">
-        <thead><tr><th scope="col">Sector</th><th scope="col">Centro / ubicación</th><th scope="col">Equipo referente</th><th scope="col">Actividad DBS informada</th></tr></thead>
-        <tbody>${centros}</tbody>
-      </table></div>
-      <p class="source-note">Información pública disponible a ${C.REVISION}. Las cifras no constituyen un registro oficial unificado y deben confirmarse directamente con cada centro.</p>`),
-    block("grupos", 5, "Grupos de pacientes en Chile", "Espacios de orientación, acompañamiento y vida comunitaria, de Arica a Magallanes.", `
-      <div class="table-wrap"><table class="data">
-        <thead><tr><th scope="col">Región</th><th scope="col">Organización o red</th><th scope="col">Cómo ubicarla</th></tr></thead>
-        <tbody>${grupos}</tbody>
-      </table></div>
-      <div class="card card--mint mt"><h3>Antes de integrarte, conviene confirmar</h3><ul class="checks checks--two">${C.gruposChequeo.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
-      <p class="source-note">Los grupos y sus canales pueden cambiar. Confirma siempre la actividad, los responsables y la forma de contacto antes de compartir información personal.</p>`),
-    block("fuentes", 6, "Fuentes oficiales", "Elige la fuente según tu pregunta y confirma siempre cómo aplica a tu situación.", `
-      <div class="dir">${C.fuentesChile.map((f) => `<article class="dir__item"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p><a class="ext" href="${f[2]}"${f[2].startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${f[2].startsWith("tel") ? "Llamar" : "Sitio oficial"} ${icon.ext}</a></article>`).join("")}</div>
-      <h3 class="mt-l">Cómo reconocer información confiable</h3>
-      <div class="cards cards--3">${C.confiable.map((c, i) => `<article class="card" style="border-top:6px solid ${["#2f8f5b", "#d9a400", "#c0392b"][i]}"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></article>`).join("")}</div>
-      <div class="downloads mt">${downloadCard("directorio-chile")}</div>`),
+      <h3 class="mt-l">Cuentas chilenas en Instagram</h3>
+      <div class="dir">${igChile.map((a) => `<article class="dir__item"><h3>${a.url ? `<a href="${a.url}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name)}</h3><p>${esc(a.description)}</p></article>`).join("")}</div>
+      <p class="mt"><a class="steplink" href="donde-informarse.html#redes">Ver todas las cuentas recomendadas${icon.arrow}</a></p>`),
   ].join("");
-  const body = pageHero({ crumbs: [HOME, ["Parkinson en Chile"]], eyebrow: "Sección 05 · Orientarse", title: "Parkinson en Chile", lead: "GES Nº 62, ruta de atención, derechos y beneficios, centros médicos y grupos de pacientes, desde Arica a Punta Arenas.", img: "tema-chile.jpg", alt: "Santiago con la cordillera de los Andes nevada al fondo", keyidea: "Para usar las garantías GES hay que atenderse en la red designada." })
-    + withToc([["ges", "GES Nº 62"], ["ruta", "Ruta de atención"], ["derechos", "Derechos y trámites"], ["centros", "Centros médicos"], ["grupos", "Grupos de pacientes"], ["fuentes", "Fuentes oficiales"]], ["ges-62", "derechos-y-tramites", "directorio-chile"], content)
+  const body = pageHero({ crumbs: [HOME, ["Apoyos en Chile"]], eyebrow: "Sección 05 · Orientarse", title: "Apoyos en Chile", lead: "Conoce cómo tratar esta enfermedad en el país.", img: "tema-chile.jpg", alt: "Santiago con la cordillera de los Andes nevada al fondo", keyidea: "Para usar las garantías GES hay que atenderse en la red designada." })
+    + withToc([["ges", "Cobertura GES 62"], ["ruta", "Ruta de atención"], ["derechos", "Derechos y trámites"], ["centros", "Centros de salud"], ["redes", "Redes de apoyo"]], ["ges-62", "derechos-y-tramites"], content)
     + pager("parkinson-en-chile");
-  return page({ title: "Parkinson en Chile", description: "GES Nº 62, ruta de atención, derechos y trámites, centros con experiencia en DBS y grupos de pacientes en Chile.", active: "parkinson-en-chile", body });
+  return page({ title: "Apoyos en Chile", description: "Cobertura GES Nº 62, ruta de atención, derechos y trámites, centros de salud y redes de apoyo para personas con Parkinson en Chile.", active: "parkinson-en-chile", body });
+}
+
+// =============================================================
+// 6 · DÓNDE INFORMARSE
+// =============================================================
+function donde() {
+  const orgs = C.organizaciones.map((o) => `<article class="dir__item"><small>${esc(o.scope)}</small><h3>${esc(o.name)}</h3><p>${esc(o.description)}</p><a class="ext" href="${o.url}" target="_blank" rel="noopener">Sitio oficial ${icon.ext}</a></article>`).join("");
+  const ig = C.instagram.map((g) => `<div class="mt"><h3>${esc(g.title)}</h3><div class="dir">${g.accounts.map((a) => `<article class="dir__item"><small>${esc(a.region)}</small><h3>${a.url ? `<a href="${a.url}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name)}</h3><p>${esc(a.description)}</p></article>`).join("")}</div></div>`).join("");
+  const content = [
+    block("oficiales", 1, "Fuentes oficiales en Chile", "Elige la fuente según tu pregunta y confirma siempre cómo aplica a tu situación.", `
+      <div class="dir">${C.fuentesChile.map((f) => `<article class="dir__item"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p><a class="ext" href="${f[2]}"${f[2].startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${f[2].startsWith("tel") ? "Llamar" : "Sitio oficial"} ${icon.ext}</a></article>`).join("")}</div>`),
+    block("organizaciones", 2, "Organizaciones de referencia", "Instituciones que impulsan investigación, educación, apoyo a pacientes e incidencia pública.", `<div class="dir">${orgs}</div><p class="source-note">Consulta el sitio oficial de cada organización para confirmar programas, idioma y formas de participación vigentes.</p>`),
+    block("confiable", 3, "Cómo reconocer información confiable", "Google a las 3 de la mañana no es tu amigo: elige una o dos fuentes confiables y conversa con tu médico.", `
+      <div class="cards cards--3">${C.confiable.map((c, i) => `<article class="card" style="border-top:6px solid ${["#2f8f5b", "#d9a400", "#c0392b"][i]}"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></article>`).join("")}</div>`),
+    block("redes", 4, "Cuentas recomendadas en Instagram", "Médicos, terapeutas, investigación y comunidad, en Chile y el mundo.", `${ig}<p class="source-note">Selección elaborada a partir de notas de prensa y directorios institucionales revisados en ${C.REVISION}.</p>`),
+  ].join("");
+  const body = pageHero({ crumbs: [HOME, ["Dónde informarse"]], eyebrow: "Sección 06 · Informarse", title: "Dónde informarse", lead: "Encuentra fuentes de información confiables.", img: null })
+    + (C.PROTOTIPO ? `<div class="container"><div class="proto-banner">${icon.info}<p><strong>Sección nueva <span class="pending">Por validar</span></strong> Reúne fuentes que antes estaban en otras páginas (fuentes oficiales, organizaciones e Instagram). Confirmar si este es el contenido que se quiere aquí.</p></div></div>` : "")
+    + withToc([["oficiales", "Fuentes oficiales"], ["organizaciones", "Organizaciones"], ["confiable", "Información confiable"], ["redes", "Instagram"]], [], content)
+    + pager("donde-informarse");
+  return page({ title: "Dónde informarse", description: "Fuentes oficiales en Chile, organizaciones de referencia, cómo reconocer información confiable y cuentas recomendadas.", active: "donde-informarse", body });
+}
+
+// =============================================================
+// ¿TE DIAGNOSTICARON PARKINSON? (reemplaza a la hoja de ruta)
+// =============================================================
+function recienDiagnosticado() {
+  const R = C.recienDiagnosticado;
+  const flow = R.pasos.map((p, i) => `<li><a href="#${p.id}"><span>${i + 1}</span>${esc(p.titulo)}</a></li>`).join("");
+  const steps = R.pasos.map((p, i) => `
+    <details class="acc" id="${p.id}">
+      <summary><span class="acc__num">${i + 1}</span><span class="acc__title">${esc(p.titulo)}</span><span class="acc__hint" aria-hidden="true"></span></summary>
+      <div class="acc__body">${p.html}</div>
+    </details>`).join("");
+  const body = pageHero({ crumbs: [HOME, ["Diagnóstico", "diagnostico.html"], ["Recién diagnosticado"]], eyebrow: "Diagnóstico · Recién diagnosticado", title: "¿Te diagnosticaron Parkinson?", lead: R.bienvenida, img: "tema-consulta.jpg", alt: "Hombre de unos 55 años conversando con su médico en una consulta" })
+    + `
+<div class="container">
+  <div class="narrow section--tight">
+    ${R.parrafos.map((p) => `<p class="lead-p">${esc(p)}</p>`).join("")}
+    <ol class="flow" aria-label="Cuatro pasos para empezar">${flow}</ol>
+    <p class="small muted">Toca cada paso para desplegarlo.</p>
+    <div class="accs">${steps}</div>
+    <div class="closing"><p>${esc(R.cierre)}</p><p class="closing__lema">${esc(R.lema)}</p></div>
+    <div class="downloads mt-l">${downloadCard("preparar-la-consulta", true)}${downloadCard("ges-62")}</div>
+  </div>
+</div>`;
+  return page({ title: "¿Te diagnosticaron Parkinson?", description: "Bienvenida para personas recién diagnosticadas: infórmate, conoce tu Parkinson, prepárate y suma pequeños hábitos.", active: "diagnostico", body });
 }
 
 // =============================================================
@@ -526,6 +527,8 @@ export const paginas = {
   "vivir-con-parkinson.html": vivir,
   "tratamientos-avanzados.html": avanzados,
   "parkinson-en-chile.html": chile,
+  "donde-informarse.html": donde,
+  "recien-diagnosticado.html": recienDiagnosticado,
   "parkinson-en-el-mundo.html": mundo,
   "descargas.html": descargasPage,
   "hoja-de-ruta.html": hojaDeRuta,

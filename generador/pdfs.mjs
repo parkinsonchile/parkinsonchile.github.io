@@ -68,7 +68,7 @@ function doc(title, eyebrow, subtitle, body) {
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
 <style>${css}</style></head><body>
 <header class="cover">
-  <div class="cover__brand"><span class="m"><img src="../../sitio-nuevo/assets/img/brand-tree.svg" alt=""></span><span><strong>PARKINSON CHILE</strong><small>Entender más. Vivir mejor.</small></span></div>
+  <div class="cover__brand"><span class="m"><img src="../../sitio-nuevo/assets/img/brand-tree.svg" alt=""></span><span><strong>PARKINSON CHILE</strong><small>Juntos somos más</small></span></div>
   <span class="eyebrow">${esc(eyebrow)}</span>
   <h1>${esc(title)}</h1>
   <p>${esc(subtitle)}</p>

@@ -35,7 +35,7 @@
     toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); } });
     nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-    window.matchMedia("(min-width: 1121px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+    window.matchMedia("(min-width: 1301px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
   }
 
   /* ---- Índice: resaltar la sección visible ---- */
@@ -189,4 +189,45 @@
       top.classList.toggle("is-visible", window.scrollY > 400);
     }, { passive: true });
   }
+
+  /* ---- Submenús del menú principal (computador) ---- */
+  var subItems = document.querySelectorAll(".nav-item.has-sub");
+  function closeSubs(except) {
+    subItems.forEach(function (it) {
+      if (it === except) return;
+      it.classList.remove("is-open");
+      var b = it.querySelector(".sub-toggle");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  subItems.forEach(function (it) {
+    var b = it.querySelector(".sub-toggle");
+    if (!b) return;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !it.classList.contains("is-open");
+      closeSubs(it);
+      it.classList.toggle("is-open", open);
+      b.setAttribute("aria-expanded", String(open));
+    });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest(".nav-item")) closeSubs(null); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSubs(null); });
+
+  /* ---- Desplegables: abrir el que corresponde al enlace (#paso) ---- */
+  function openDetailsFromHash(hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (el && el.tagName === "DETAILS") {
+      el.open = true;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  document.querySelectorAll("a[href^='#']").forEach(function (a) {
+    var target = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    if (target && target.tagName === "DETAILS") {
+      a.addEventListener("click", function (e) { e.preventDefault(); openDetailsFromHash(a.getAttribute("href")); history.replaceState(null, "", a.getAttribute("href")); });
+    }
+  });
+  openDetailsFromHash(location.hash);
 })();

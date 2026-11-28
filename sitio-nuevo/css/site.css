@@ -649,12 +649,25 @@ a.tile:hover { background: var(--forest); color: #fff; }
 .topic--plain { border-top: 5px solid var(--forest); }
 
 /* ---------- Inicio: contador de amigos ---------- */
-.friends { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 32px); margin-top: 28px; padding: clamp(22px, 3vw, 32px) clamp(20px, 4vw, 48px); border-radius: var(--radius); background: var(--lime-soft); border: 1px solid #dcefa5; }
-.friends__num { font-size: clamp(3rem, 7vw, 4.6rem); font-weight: 800; line-height: 1; color: var(--forest); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
-.friends__text { display: flex; flex-direction: column; gap: 4px; }
-.friends__text strong { font-size: clamp(1.25rem, 2.4vw, 1.6rem); color: var(--deep); line-height: 1.2; }
-.friends__text span { color: var(--muted); }
-@media (max-width: 640px) { .friends { flex-direction: column; text-align: center; gap: 10px; } .friends__num { text-align: center; } }
+.friends { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 34em); justify-content: center; align-items: center; gap: clamp(20px, 5vw, 64px); margin-top: 36px; padding: clamp(36px, 6vw, 72px) clamp(24px, 6vw, 80px); border-radius: var(--radius-l); background: radial-gradient(circle at 15% 50%, #0b7a5b 0%, var(--forest) 35%, var(--deep) 75%, var(--deeper) 100%); color: #fff; box-shadow: 0 18px 48px rgba(6, 61, 48, .28); }
+.friends::before, .friends::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; border: 2px solid rgba(200, 238, 89, .22); pointer-events: none; }
+.friends::before { width: 520px; height: 520px; left: -140px; top: 50%; transform: translateY(-50%); box-shadow: 0 0 0 60px rgba(200, 238, 89, .05), 0 0 0 130px rgba(200, 238, 89, .03); }
+.friends::after { width: 260px; height: 260px; right: -70px; top: -90px; background: rgba(200, 238, 89, .07); }
+.friends__ico { position: absolute; right: clamp(20px, 4vw, 48px); bottom: clamp(18px, 3vw, 36px); color: var(--lime); opacity: .12; z-index: -1; }
+.friends__ico svg { width: clamp(90px, 14vw, 170px); height: auto; }
+.friends__num { margin: 0; font-size: clamp(5.5rem, 15vw, 11rem); font-weight: 800; line-height: .9; letter-spacing: -.04em; color: var(--lime); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; text-shadow: 0 6px 30px rgba(200, 238, 89, .35); }
+.friends__plus { font-size: .7em; vertical-align: .18em; margin-right: .02em; }
+.friends__text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.friends__eyebrow { display: inline-block; background: rgba(200, 238, 89, .16); color: var(--lime); border: 1px solid rgba(200, 238, 89, .4); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
+.friends__text h2 { margin: 4px 0 0; color: #fff; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.05; }
+.friends__text p { margin: 0 0 10px; color: rgba(255, 255, 255, .86); font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 30em; }
+.friends .btn svg { width: 20px; height: 20px; }
+@media (max-width: 760px) {
+  .friends { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 14px; }
+  .friends__num { text-align: center; }
+  .friends__text { align-items: center; }
+  .friends::before { left: 50%; top: 18%; transform: translate(-50%, -50%); }
+}
 
 /* ---------- Apoyos en Chile: eventos ---------- */
 .events__soon { display: flex; gap: 20px; align-items: flex-start; background: var(--lime-soft); border: 1px solid #dcefa5; border-radius: var(--radius); padding: clamp(18px, 3vw, 28px); margin-bottom: 24px; }

@@ -59,8 +59,14 @@ function inicio() {
     <div class="starts">${starts}</div>
     <div class="tiles">${tiles}</div>
     <div class="friends">
-      <span class="friends__num" style="min-width:${String(C.amigos.cantidad).length + 1}ch"><span aria-hidden="true">+</span><span class="js-count" data-to="${C.amigos.cantidad}">${C.amigos.cantidad}</span></span>
-      <span class="friends__text"><strong>${esc(C.amigos.texto)}</strong><span>${esc(C.amigos.bajada)}</span></span>
+      <span class="friends__ico">${icon.users}</span>
+      <p class="friends__num" style="min-width:${String(C.amigos.cantidad).length + 0.7}ch"><span class="friends__plus">+</span><span class="js-count" data-to="${C.amigos.cantidad}">${C.amigos.cantidad}</span></p>
+      <div class="friends__text">
+        <span class="friends__eyebrow">Somos una comunidad</span>
+        <h2>${esc(C.amigos.texto)}</h2>
+        <p>${esc(C.amigos.bajada)}</p>
+        <a class="btn btn--lime btn--big" href="#contacto">${icon.heart}Súmate tú también</a>
+      </div>
     </div>
   </div>
 </section>

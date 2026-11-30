@@ -30,16 +30,6 @@ function inicio() {
       <ul>${p.links.map((l) => `<li><a href="${l[1]}">${esc(l[0])}${icon.arrow}</a></li>`).join("")}</ul>
     </article>`).join("");
 
-  // Botones verdes: se activan solos cuando se completa el enlace en contenido.mjs (contacto.*)
-  const tile = (title, desc, url, falta) => url
-    ? `<a class="tile" href="${esc(url)}" target="_blank" rel="noopener"><strong>${esc(title)}</strong><span>${esc(desc)}</span></a>`
-    : `<div class="tile tile--off"><strong>${esc(title)}</strong><span>Próximamente</span>${falta && C.PROTOTIPO ? `<span class="pending">${esc(falta)}</span>` : ""}</div>`;
-  const tiles = [
-    tile("Novedades", "Síguenos en Instagram", C.contacto.instagram, "Falta el enlace de Instagram"),
-    tile("Hazte parte de esta comunidad", "Aportes y socios", C.contacto.hazteParte, ""),
-    tile("Apoya emprendimientos de enfermos y cuidadores", "Conoce sus proyectos", C.contacto.emprendimientos, "Falta la página de emprendimientos"),
-  ].join("");
-
   const destacados = C.descargas.filter((d) => d.destacado);
   const body = `
 <section class="welcome">
@@ -57,7 +47,6 @@ function inicio() {
   <div class="container">
     <div class="section-head"><div><h2>¿Por dónde empiezo?</h2><p>Elige la opción que mejor te describe.</p></div></div>
     <div class="starts">${starts}</div>
-    <div class="tiles">${tiles}</div>
     <div class="friends">
       <span class="friends__ico">${icon.users}</span>
       <p class="friends__num" style="min-width:${String(C.amigos.cantidad).length + 0.7}ch"><span class="friends__plus">+</span><span class="js-count" data-to="${C.amigos.cantidad}">${C.amigos.cantidad}</span></p>
@@ -328,7 +317,7 @@ function chile() {
       ${CS.parrafos.map((p) => `<p class="lead-p">${esc(p)}</p>`).join("")}
       <div class="cards cards--3">${CS.lista.map((l) => `<a class="card card--link card--mint" href="${l[1]}" target="_blank" rel="noopener"><h3>${esc(l[0])}</h3><p>${esc(l[1].replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</p><span class="go">Visitar sitio${icon.ext}</span></a>`).join("")}</div>`),
     block("redes", 5, "Redes de apoyo", "Nadie acompaña mejor que quien vive lo mismo.", `
-      ${C.PROTOTIPO ? `<p>${pendingTag(true)} <span class="small muted">Sección armada con material existente: confirmar qué redes mostrar.</span></p>` : ""}
+      ${C.NOTAS_INTERNAS ? `<p>${pendingTag(true)} <span class="small muted">Sección armada con material existente: confirmar qué redes mostrar.</span></p>` : ""}
       <div class="cards cards--2">
         <div class="card card--mint"><h3>Comunidad Parkinson Chile</h3><p>Formamos vínculos para acompañarnos, escucharnos y ayudarnos. Escríbenos para conocer las actividades de la comunidad.</p><a class="steplink" href="${C.contacto.whatsapp}" target="_blank" rel="noopener">Escribir por WhatsApp${icon.arrow}</a></div>
         <div class="card"><h3>Grupos en Facebook</h3><p>Grupos como “Parkinson Chile” o “Life with Parkinson” reúnen a personas con Parkinson y sus familias para compartir experiencias y datos prácticos.</p></div>
@@ -518,7 +507,7 @@ function mundo() {
 // =============================================================
 // HOJA DE RUTA (recién diagnosticados)
 // =============================================================
-const pendingTag = (p) => (p && C.PROTOTIPO ? `<span class="pending" title="Texto nuevo: debe revisarse antes de publicar">Por validar</span>` : "");
+const pendingTag = (p) => (p && C.NOTAS_INTERNAS ? `<span class="pending" title="Texto nuevo: debe revisarse antes de publicar">Por validar</span>` : "");
 const tagAttr = (t) => (t && t.length ? ` data-tags="${t.join(" ")}"` : "");
 
 function hojaDeRuta() {
@@ -564,7 +553,7 @@ function hojaDeRuta() {
     + `<li><a href="#mas-adelante"><span>${pad(C.hojaDeRuta.length + 1)}</span>Más adelante</a></li>`;
 
   const body = pageHero({ crumbs: [HOME, ["Hoja de ruta"]], eyebrow: "Recién diagnosticado", title: "Tu hoja de ruta después del diagnóstico", lead: "Qué hacer esta semana, este mes y este año: los pasos prácticos con Fonasa o tu Isapre, tu equipo de salud, tu trabajo y tu familia. A tu ritmo, un paso a la vez.", img: "contacto-familia.jpg", alt: "Hombre adulto conversando con una familiar en un ambiente cercano", keyidea: "No tienes que hacerlo todo hoy. Marca cada paso cuando lo completes." })
-    + (C.PROTOTIPO ? `<div class="container"><div class="proto-banner">${icon.info}<p><strong>Versión prototipo para revisión.</strong> Los puntos marcados <span class="pending">Por validar</span> son texto nuevo que no está en el material aprobado: deben revisarlos los fundadores y, en lo médico o legal, un profesional, antes de publicar.</p></div></div>` : "")
+    + (C.NOTAS_INTERNAS ? `<div class="container"><div class="proto-banner">${icon.info}<p><strong>Versión prototipo para revisión.</strong> Los puntos marcados <span class="pending">Por validar</span> son texto nuevo que no está en el material aprobado: deben revisarlos los fundadores y, en lo médico o legal, un profesional, antes de publicar.</p></div></div>` : "")
     + `
 <div class="container">
   <div class="with-toc">
@@ -630,6 +619,38 @@ function descargasPage() {
   return page({ title: "Descargas", description: "Guías en PDF de Parkinson Chile: preparar la consulta, GES Nº 62, derechos y trámites, medicamentos, ejercicio, alimentación y más.", active: "descargas", body });
 }
 
+// =============================================================
+// POLÍTICA DE PRIVACIDAD (el formulario de inscripción enlaza a parkinsonchile.org/privacidad.html)
+// =============================================================
+function privacidadPage() {
+  const P = C.privacidad, K = C.corporacion, ct = C.contacto;
+  const mail = `<a href="mailto:${ct.email}">${ct.email}</a>`;
+  // Las líneas sin dato (RUT, domicilio) simplemente no se muestran.
+  const dinamico = {
+    responsable: `
+      <p>El responsable de tus datos es <strong>${esc(K.nombre)}</strong>, corporación sin fines de lucro${K.rut ? `, RUT ${esc(K.rut)}` : ""}${K.domicilio ? `, con domicilio en ${esc(K.domicilio)}` : ""}.</p>
+      <p>Para cualquier tema relacionado con tus datos, escríbenos a ${mail} o al teléfono <a href="tel:${ct.telefonoHref}">${esc(ct.telefono)}</a>.</p>`,
+    plazo: `
+      <p>Guardamos tus datos mientras formes parte de la comunidad. Si pides la baja o retiras tu autorización, los eliminamos en un plazo máximo de ${esc(P.plazoBaja)}, salvo que la ley nos obligue a conservar alguno.</p>`,
+    derechos: `
+      <p>En cualquier momento puedes pedirnos:</p>
+      <ul class="dots">
+        <li><strong>Acceso:</strong> saber qué datos tuyos tenemos y para qué los usamos.</li>
+        <li><strong>Corrección:</strong> corregir datos equivocados o desactualizados.</li>
+        <li><strong>Eliminación:</strong> borrar tus datos.</li>
+        <li><strong>Oposición:</strong> que dejemos de usarlos para un fin determinado, por ejemplo, el envío de novedades.</li>
+        <li><strong>Portabilidad:</strong> recibir una copia de tus datos en un formato que puedas usar.</li>
+        <li><strong>Bloqueo:</strong> que suspendamos temporalmente su uso mientras revisamos tu solicitud.</li>
+      </ul>
+      <p>Para hacerlo, o para darte de baja, escríbenos a ${mail} indicando tu nombre y lo que necesitas. Te responderemos dentro de 30 días.</p>
+      <p>Si no quedas conforme con nuestra respuesta, puedes reclamar ante la Agencia de Protección de Datos Personales.</p>`,
+  };
+  const content = P.secciones.map((s, i) => block(s.id, i + 1, s.titulo, "", s.html || dinamico[s.id])).join("");
+  const body = pageHero({ crumbs: [HOME, ["Política de privacidad"]], eyebrow: "Tus datos", title: "Política de privacidad", lead: P.intro, img: null })
+    + withToc(P.secciones.map((s) => [s.id, s.titulo]), [], content + `<p class="source-note mt-l">Última actualización: ${esc(P.actualizada)}.</p>`);
+  return page({ title: "Política de privacidad", description: "Cómo Parkinson Chile recoge, usa y protege tus datos personales, y cómo pedir acceso, corrección o eliminación.", active: "privacidad", body });
+}
+
 export const paginas = {
   "index.html": inicio,
   "quienes-somos.html": quienesSomos,
@@ -643,6 +664,7 @@ export const paginas = {
   "parkinson-en-el-mundo.html": mundo,
   "descargas.html": descargasPage,
   "hoja-de-ruta.html": hojaDeRuta,
+  "privacidad.html": privacidadPage,
 };
 
 // Una página por cada evento pasado (evento-<id>.html)

@@ -51,8 +51,11 @@ Google Analytics (G-S5HH39X5H3) y Tag Manager (GTM-5TK657J4) ya están incluidos
 - Las fotos de la comunidad (portada del inicio y 3 fotos en Quiénes somos) son provisorias y se ven con la etiqueta
   "Foto provisoria". Para cambiarlas: copiar las fotos reales a `sitio-nuevo/assets/img/` y en
   `generador/contenido.mjs` (bloque `fotos`) cambiar el nombre del archivo y poner `provisoria: false`.
-- Los botones verdes del inicio (Novedades/Instagram, Hazte parte, Emprendimientos) se activan solos al completar
-  `instagram`, `hazteParte` o `emprendimientos` en el bloque `contacto` de `generador/contenido.mjs`.
+- El público nunca ve notas de trabajo ("Por validar", "Foto provisoria", avisos de prototipo): están apagadas con
+  `NOTAS_INTERNAS = false` en `generador/contenido.mjs`. Lo pendiente se conversa fuera del sitio.
+- Política de privacidad (`privacidad.html`): el formulario de inscripción de Google enlaza a ella. Textos en el bloque
+  `privacidad` y datos de la Corporación (nombre, RUT, domicilio) en el bloque `corporacion` de `generador/contenido.mjs`;
+  un dato vacío simplemente no se muestra.
 - Eventos (Apoyos en Chile → Eventos): se editan en el bloque `eventos` de `generador/contenido.mjs`. Cada evento
   pasado con `id` tiene su propia página `evento-<id>.html` con resumen y galería (clic para ver en grande).
   Las fotos van achicadas (máx. 1600 px) en `sitio-nuevo/assets/img/eventos/<id>/`, cada una con su versión

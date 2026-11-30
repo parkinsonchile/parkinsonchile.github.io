@@ -24,7 +24,12 @@
   var nav = document.getElementById("menu-principal");
   if (toggle && nav) {
     var openLabel = toggle.querySelector(".label");
+    var header = document.querySelector(".site-header");
+    // El panel del menú empieza justo debajo del encabezado, esté la página arriba o ya desplazada.
+    function placeMenu() { if (header) nav.style.setProperty("--nav-top", Math.max(0, Math.round(header.getBoundingClientRect().bottom)) + "px"); }
+    window.addEventListener("resize", function () { if (nav.classList.contains("is-open")) placeMenu(); });
     function setMenu(open) {
+      if (open) placeMenu();
       nav.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));

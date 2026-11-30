@@ -1,4 +1,4 @@
-import { secciones, descargas, contacto, REVISION, PROTOTIPO } from "./contenido.mjs";
+import { secciones, descargas, contacto, REVISION, PROTOTIPO, NOTAS_INTERNAS } from "./contenido.mjs";
 
 // ---------- Utilidades ----------
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -38,7 +38,7 @@ const logo = (prefix) => `<span class="brand__mark"><img src="${prefix}assets/im
 
 /** Foto con etiqueta "Foto provisoria" mientras no lleguen las fotos reales. f = { img, alt, provisoria } */
 export function foto(f, { cls = "", w = 1200, h = 800, lazy = true } = {}) {
-  const tag = f.provisoria && PROTOTIPO ? `<span class="photo-tag">Foto provisoria</span>` : "";
+  const tag = f.provisoria && NOTAS_INTERNAS ? `<span class="photo-tag">Foto provisoria</span>` : "";
   return `<figure class="photo ${cls}"><img src="assets/img/${f.img}" alt="${esc(f.alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ""}>${tag}</figure>`;
 }
 
@@ -94,6 +94,7 @@ function footer(prefix) {
       <h2 id="contacto-t">¿Tienes una duda o quieres colaborar?</h2>
       <p>Escríbenos y te responderemos. También puedes sugerir una actualización de la guía.</p>
       <a class="btn btn--light" href="${contacto.formulario}" target="_blank" rel="noopener">Abrir formulario de contacto${icon.arrow}</a>
+      <p class="contact-band__privacy">Antes de enviarlo, revisa nuestra <a href="${prefix}privacidad.html">Política de privacidad</a>: ahí explicamos cómo usamos tus datos y cómo pedir que los borremos. Por favor, no incluyas información médica detallada.</p>
     </div>
     <p class="contact-band__note">${icon.info}<span>No podemos responder consultas médicas individuales. Ante síntomas nuevos o urgencias, consulta a tu equipo de salud o llama a <a href="tel:6003607777">Salud Responde 600 360 7777</a>.</span></p>
   </div>
@@ -115,6 +116,7 @@ function footer(prefix) {
         <li><a href="tel:${contacto.telefonoHref}">${contacto.telefono}</a></li>
         <li><a href="${contacto.whatsapp}" target="_blank" rel="noopener">Escribir por WhatsApp</a></li>
         <li><a href="${contacto.formulario}" target="_blank" rel="noopener">Formulario de contacto</a></li>
+        <li><a href="${prefix}privacidad.html">Política de privacidad</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">

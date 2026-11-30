@@ -107,14 +107,14 @@ const rutaCss = `<style>
 export const pdfs = {
   "hoja-de-ruta": () => doc("Mi hoja de ruta", "Recién diagnosticado", "Los primeros pasos después del diagnóstico. Marca cada casilla cuando lo completes: no tienes que hacerlo todo hoy.",
     rutaCss
-    + (C.PROTOTIPO ? `<div class="important"><strong>Versión prototipo.</strong> Los puntos marcados “Por validar” son texto nuevo que debe revisarse antes de publicar.</div>` : "")
+    + (C.NOTAS_INTERNAS ? `<div class="important"><strong>Versión prototipo.</strong> Los puntos marcados “Por validar” son texto nuevo que debe revisarse antes de publicar.</div>` : "")
     + C.hojaDeRuta.map((st, i) => `<div class="stage-h"><b>${i + 1}</b><span><small>${esc(st.when)}</small><strong>${esc(st.title)}</strong></span></div><p class="stage-intro">${esc(st.intro)}</p>
-      <ul class="rsteps">${st.steps.map((s) => `<li><div><h3>${esc(s.title)}${(s.tags || []).map((t) => `<span class="tg">${tagLabel[t]}</span>`).join("")}${s.pending && C.PROTOTIPO ? `<span class="tg pv">Por validar</span>` : ""}</h3><p>${esc(s.text)}</p></div></li>`).join("")}</ul>`).join("")
+      <ul class="rsteps">${st.steps.map((s) => `<li><div><h3>${esc(s.title)}${(s.tags || []).map((t) => `<span class="tg">${tagLabel[t]}</span>`).join("")}${s.pending && C.NOTAS_INTERNAS ? `<span class="tg pv">Por validar</span>` : ""}</h3><p>${esc(s.text)}</p></div></li>`).join("")}</ul>`).join("")
     + `<div class="page-break"></div>` + h2(C.hojaDeRuta.length + 1, "Más adelante: lo que puede venir")
     + `<p style="margin:0 0 8px;font-size:9.3pt;color:#4b6359">Saberlo con tiempo ayuda a prepararse sin alarmarse. No todo le ocurre a todas las personas, ni al mismo ritmo.</p>`
-    + `<div class="grid">${C.masAdelante.map((m) => `<div class="item"><h3>${esc(m.title)}${m.pending && C.PROTOTIPO ? ` <span class="tg pv" style="font-size:6.8pt;font-weight:800;padding:1px 6px;border-radius:99px;background:#fde9c8;color:#7a4708">POR VALIDAR</span>` : ""}</h3><p>${esc(m.text)}</p></div>`).join("")}</div>`
+    + `<div class="grid">${C.masAdelante.map((m) => `<div class="item"><h3>${esc(m.title)}${m.pending && C.NOTAS_INTERNAS ? ` <span class="tg pv" style="font-size:6.8pt;font-weight:800;padding:1px 6px;border-radius:99px;background:#fde9c8;color:#7a4708">POR VALIDAR</span>` : ""}</h3><p>${esc(m.text)}</p></div>`).join("")}</div>`
     + h2(C.hojaDeRuta.length + 2, "Cuándo consultar antes del próximo control")
-    + `<div class="callout">${C.alertas.map((a) => esc(a.text) + (a.pending && C.PROTOTIPO ? ` <span class="tg pv">Por validar</span>` : "")).join("<br>")}<br><strong>Salud Responde (24/7): 600 360 7777.</strong></div>`
+    + `<div class="callout">${C.alertas.map((a) => esc(a.text) + (a.pending && C.NOTAS_INTERNAS ? ` <span class="tg pv">Por validar</span>` : "")).join("<br>")}<br><strong>Salud Responde (24/7): 600 360 7777.</strong></div>`
     + h2(C.hojaDeRuta.length + 3, "Mis datos importantes")
     + `<table class="log"><tbody>${["Mi neurólogo/a y teléfono", "Mi CESFAM o red GES asignada", "Fecha de la Constancia GES", "Próximo control", "Persona de contacto"].map((r) => `<tr><td style="width:38%"><strong>${r}</strong></td><td></td></tr>`).join("")}</tbody></table>`),
 

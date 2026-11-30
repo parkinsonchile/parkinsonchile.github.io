@@ -13,10 +13,13 @@ export const contacto = {
   telefonoHref: "+56995220884",
   whatsapp: "https://wa.me/56995220884",
   formulario: "https://forms.gle/Ph7w6iQchoU45Nuy5",
-  // Pendientes: cuando existan, poner aquí la dirección y el botón del inicio se activa solo.
-  instagram: "",
-  emprendimientos: "",
-  hazteParte: "",
+};
+
+// Datos de la Corporación para la Política de privacidad. Si un dato está vacío, esa línea no se muestra.
+export const corporacion = {
+  nombre: "Corporación Parkinson Chile",
+  rut: "",
+  domicilio: "",
 };
 
 // ---------- Secciones del menú (revisión de los fundadores, noviembre 2026) ----------
@@ -61,8 +64,11 @@ export const secciones = todasLasSecciones.filter((s) => !s.oculta);
 export const descargas = todasLasDescargas.filter((d) => !d.oculta && !ocultas.has(d.seccion));
 
 // ---------- Hoja de ruta para personas recién diagnosticadas ----------
-// PROTOTIPO: mientras sea true, la página muestra el aviso y las etiquetas "Por validar".
+// PROTOTIPO: mientras sea true, Google no indexa el sitio (sitio de revisión).
 export const PROTOTIPO = true;
+// NOTAS_INTERNAS: true muestra en las páginas las etiquetas internas ("Por validar", "Foto provisoria", aviso de prototipo).
+// Queda en false: el público nunca debe ver notas de trabajo. Lo pendiente se conversa fuera del sitio.
+export const NOTAS_INTERNAS = false;
 // tags: "fonasa" | "isapre" | "trabajo" | "maneja"  (sin tags = aplica a todos)
 // pending: true = texto nuevo que no está en el material aprobado; debe revisarse antes de publicar.
 export const hojaDeRuta = [
@@ -513,9 +519,9 @@ export const instagram = [
 // Textos de la revisión de los fundadores ("Revisión web 2", noviembre 2026)
 // =====================================================================
 export const inicioBienvenida = {
-  titulo: "Bienvenidos a la comunidad creada por enfermos de Parkinson y sus cuidadores, para enfermos de Parkinson y sus cuidadores.",
+  titulo: "Bienvenidos a la comunidad creada por personas con Parkinson y sus cuidadores, para personas con Parkinson y sus cuidadores.",
   bajada: "Formamos vínculos para acompañarnos, escucharnos y ayudarnos.",
-  boton: "Vive con Parkinson: no define tus límites, tú los defines",
+  boton: "El Parkinson no define tus límites: los defines tú",
 };
 
 // Eventos (Apoyos en Chile → Eventos). Mientras las listas estén vacías se muestra el mensaje "Muy pronto".
@@ -625,7 +631,7 @@ export const recienDiagnosticado = {
       <p>Cuando te sientas listo, mira a tu alrededor: hay otras personas con Parkinson que se sienten solas. Arma una comunidad en tu barrio o comuna. Nadie acompaña mejor que quien vive lo mismo, y verás que ayudar a otros también te hace bien a ti.</p>` },
   ],
   cierre: "¡Manos a la obra! Las cartas ya están echadas, y tú decides cómo jugarlas. Aunque te tiemble un poco la mano al barajar.",
-  lema: "El Parkinson no define tus límites. Tú los defines.",
+  lema: "El Parkinson no define tus límites: los defines tú.",
 };
 
 // Apoyos en Chile: textos nuevos
@@ -636,8 +642,56 @@ export const gesTexto = {
 };
 export const centrosSalud = {
   parrafos: [
-    "Las personas enfermas de Parkinson requieren atención integral y rehabilitación. El manejo combina seguimiento neurológico con terapias complementarias (como kinesiología, fonoaudiología, terapia ocupacional y apoyo psicológico) para cuidar la movilidad, la autonomía y el bienestar diario.",
+    "Las personas con Parkinson requieren atención integral y rehabilitación. El manejo combina seguimiento neurológico con terapias complementarias (como kinesiología, fonoaudiología, terapia ocupacional y apoyo psicológico) para cuidar la movilidad, la autonomía y el bienestar diario.",
     "En Chile, existen diversos centros de salud y profesionales que entregan servicios médicos asociados al Parkinson. Aquí presentamos algunos que conocemos y recomendamos, todos ubicados en Santiago:",
   ],
   lista: [["Cenpar", "https://cenpar.org/"], ["Cetram", "https://cetram.cl/"], ["Inmov", "https://www.clinicainmov.cl/"]],
+};
+
+// =====================================================================
+// Política de privacidad (privacidad.html). El formulario de inscripción de Google enlaza a esta página.
+// Ley N° 19.628, modificada por la Ley N° 21.719 (vigente desde el 1 de diciembre de 2026).
+// html: texto propio del sitio (no viene de usuarios).
+// =====================================================================
+export const privacidad = {
+  actualizada: "30 de noviembre de 2026",
+  intro: "Cuando completas nuestra ficha de inscripción o nos escribes, nos confías datos personales. Aquí te contamos, en simple, qué datos guardamos, para qué los usamos y cómo puedes pedir que los corrijamos o los borremos.",
+  // Plazo de conservación: propuesta, confirmar con la Corporación.
+  plazoBaja: "30 días",
+  secciones: [
+    { id: "responsable", titulo: "Quién es responsable de tus datos" },
+    { id: "datos", titulo: "Qué datos recogemos", html: `
+      <p>En la ficha de inscripción te pedimos:</p>
+      <ul class="dots">
+        <li>Nombre, correo electrónico y, si quieres, teléfono.</li>
+        <li>Comuna, región y país donde vives.</li>
+        <li>Tu relación con el Parkinson: persona con Parkinson, familiar o cuidador, profesional de la salud, institución u otra.</li>
+        <li>Los comentarios que quieras dejarnos (opcional).</li>
+      </ul>
+      <p>Si nos escribes por correo o WhatsApp, también guardamos tu mensaje y tus datos de contacto para poder responderte.</p>` },
+    { id: "salud", titulo: "Un dato especial: tu relación con el Parkinson", html: `
+      <p>Si marcas que eres una persona con Parkinson, nos estás contando un dato de salud. La ley lo considera un <strong>dato sensible</strong> y exige más cuidado: solo lo usamos si nos das tu autorización expresa, marcando la casilla correspondiente en la ficha.</p>
+      <p>Lo usamos únicamente para conocer mejor a nuestra comunidad y para invitarte a actividades que te puedan servir. Nunca lo publicamos ni lo compartimos.</p>
+      <p><strong>Por favor, no incluyas información médica detallada</strong> en los comentarios ni en tus mensajes (diagnósticos, medicamentos, exámenes). No la necesitamos y no podemos responder consultas médicas individuales.</p>` },
+    { id: "para-que", titulo: "Para qué usamos tus datos", html: `
+      <ul class="dots">
+        <li>Contactarte y responder tus mensajes.</li>
+        <li>Enviarte novedades de la comunidad, si nos autorizas a hacerlo.</li>
+        <li>Invitarte a encuentros, charlas y actividades de Parkinson Chile.</li>
+        <li>Saber cuántas personas forman parte de la comunidad y desde dónde participan, de forma agregada (sin nombres).</li>
+      </ul>
+      <p>No usamos tus datos para ningún otro fin, no los vendemos y no los compartimos con terceros con fines comerciales.</p>` },
+    { id: "autorizacion", titulo: "Tu autorización", html: `
+      <p>Usamos tus datos porque tú nos autorizas al enviar la ficha y marcar las casillas de autorización. Puedes retirar esa autorización cuando quieras, sin dar explicaciones, escribiéndonos al correo de contacto. Retirarla no afecta lo que hicimos antes con tu permiso.</p>` },
+    { id: "terceros", titulo: "Con quién se comparten", html: `
+      <p>Solo las personas de la Corporación que gestionan la comunidad pueden ver tus datos.</p>
+      <p>Para funcionar usamos servicios de tecnología que guardan la información por encargo nuestro y no pueden usarla para otros fines: Google (formulario y planillas) y, si nos escribes por WhatsApp, Meta. Estos servicios pueden guardar los datos en servidores ubicados fuera de Chile.</p>
+      <p>Solo entregaríamos tus datos a una autoridad si la ley nos obliga a hacerlo.</p>` },
+    { id: "plazo", titulo: "Cuánto tiempo los guardamos" },
+    { id: "derechos", titulo: "Tus derechos y cómo ejercerlos" },
+    { id: "sitio", titulo: "Estadísticas de visitas a este sitio", html: `
+      <p>Para saber cuántas personas visitan el sitio y qué páginas les resultan más útiles, usamos Google Analytics, que funciona con cookies. Estas estadísticas no nos dicen quién eres. Puedes bloquear o borrar las cookies desde la configuración de tu navegador.</p>` },
+    { id: "cambios", titulo: "Cambios a esta política", html: `
+      <p>Si cambiamos esta política, publicaremos la nueva versión en esta misma página, indicando la fecha de actualización. Si el cambio es importante, te avisaremos por correo.</p>` },
+  ],
 };

@@ -5,6 +5,7 @@
 // se edita aquí y se vuelve a ejecutar: node generador/build.mjs
 // =============================================================
 
+export const REVISION = "2026";
 
 export const contacto = {
   email: "contacto@parkinsonchile.org",

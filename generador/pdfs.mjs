@@ -4,7 +4,7 @@ import { esc, pad } from "./layout.mjs";
 // Hoja de estilos para impresión A4
 const css = `
 @page { size: A4; margin: 16mm 15mm 18mm;
-  @bottom-left { content: "Parkinson Chile · parkinsonchile.org · Información educativa"; font: 7.5pt "Atkinson Hyperlegible Next", Arial, sans-serif; color: #4b6359; }
+  @bottom-left { content: "Parkinson Chile · parkinsonchile.org · Información educativa revisada en ${C.REVISION}"; font: 7.5pt "Atkinson Hyperlegible Next", Arial, sans-serif; color: #4b6359; }
   @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 7.5pt "Atkinson Hyperlegible Next", Arial, sans-serif; color: #4b6359; }
 }
 * { box-sizing: border-box; }
@@ -168,7 +168,7 @@ export const pdfs = {
   "directorio-chile": () => doc("Directorio en Chile", "Parkinson en Chile", "Centros con experiencia informada en DBS, grupos de pacientes por región y fuentes oficiales.",
     h2(1, "Centros médicos con experiencia en DBS")
     + `<table><thead><tr><th>Sector</th><th>Centro / ubicación</th><th>Equipo referente</th><th>Actividad DBS informada</th></tr></thead><tbody>${C.centrosChile.map((c) => `<tr><td>${c.sector}</td><td><strong>${esc(c.name)}</strong><small>${esc(c.place)}</small></td><td>${esc(c.team)}</td><td>${esc(c.dbs)}</td></tr>`).join("")}</tbody></table>`
-    + `<p class="sources">Datos según la información pública de cada centro. Las cifras no constituyen un registro oficial unificado y deben confirmarse con cada centro.</p>`
+    + `<p class="sources">Información pública disponible en ${C.REVISION}. Las cifras no constituyen un registro oficial unificado y deben confirmarse con cada centro.</p>`
     + h2(2, "Grupos de pacientes por región")
     + `<table><thead><tr><th>Región</th><th>Organización o red</th><th>Cómo ubicarla</th></tr></thead><tbody>${C.gruposPacientes.map((g) => `<tr><td><strong>${esc(g.region)}</strong></td><td>${esc(g.name)}</td><td>${esc(g.route)}</td></tr>`).join("")}</tbody></table>`
     + `<div class="callout"><strong>Antes de integrarte, confirma:</strong> ${C.gruposChequeo.join(" · ")}.</div>`
@@ -183,5 +183,5 @@ export const pdfs = {
     + C.antesDeContactar.map((s, i) => h2(3 + i, "Antes de contactar un centro: " + s[0].toLowerCase()) + items(s[1], s[1].length === 3 ? 3 : 2)).join("")
     + `<div class="page-break"></div>` + h2(5, "Cuentas recomendadas en Instagram")
     + C.instagram.map((g) => `<h3 style="margin-top:10px">${esc(g.title)}</h3><table><tbody>${g.accounts.map((a) => `<tr><td style="width:12%"><small>${esc(a.region)}</small></td><td style="width:38%"><strong>${esc(a.name)}</strong></td><td>${esc(a.description)}</td></tr>`).join("")}</tbody></table>`).join("")
-    + `<p class="sources">Selección elaborada a partir de notas de prensa y directorios institucionales. Instagram no publica un ranking oficial; esta lista refleja reconocimiento y cobertura, no cifras verificadas de seguidores.</p>`),
+    + `<p class="sources">Selección revisada en ${C.REVISION}. Instagram no publica un ranking oficial; esta lista refleja reconocimiento y cobertura, no cifras verificadas de seguidores.</p>`),
 };

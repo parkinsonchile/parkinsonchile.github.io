@@ -58,7 +58,7 @@ function header(active, prefix) {
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="utility">
   <div class="container">
-    <p class="utility__note" style="margin:0">${icon.info}<span>Guía educativa<span class="long">: no reemplaza la consulta médica</span></span></p>
+    <p class="utility__note" style="margin:0">${icon.info}<span>Portal educativo<span class="long">, no sustituye la orientación de tu equipo de salud</span></span></p>
     <div class="utility__tools">
       <a class="utility__cta" href="${prefix}recien-diagnosticado.html"${active === "recien-diagnosticado" ? ' aria-current="page"' : ""}>¿Te diagnosticaron Parkinson?<span class="long"> Empieza aquí</span></a>
       <a class="utility__wa" href="${contacto.whatsapp}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icon.whatsappLogo}<span class="long">WhatsApp</span></a>
@@ -92,9 +92,13 @@ function footer(prefix) {
   <div class="container">
     <div>
       <h2 id="contacto-t">¿Tienes una duda o quieres colaborar?</h2>
-      <p>Escríbenos y te responderemos. También puedes sugerir una actualización de la guía.</p>
-      <a class="btn btn--light" href="${contacto.formulario}" target="_blank" rel="noopener">Abrir formulario de contacto${icon.arrow}</a>
-      <p class="contact-band__privacy">Antes de enviarlo, revisa nuestra <a href="${prefix}privacidad.html">Política de privacidad</a>: ahí explicamos cómo usamos tus datos y cómo pedir que los borremos. Por favor, no incluyas información médica detallada.</p>
+      <p>Esta guía crece con los aportes de la comunidad. Escríbenos si tienes una duda, si echas de menos algún tema o si ves algo que requiere actualización.</p>
+      <a class="btn btn--light contact-band__mail" href="mailto:${contacto.email}">${icon.mail}${contacto.email}</a>
+      <div class="contact-band__join">
+        <h3>¿Quieres ser parte de la comunidad?</h3>
+        <a class="btn btn--ghost-light" href="${contacto.formulario}" target="_blank" rel="noopener">Inscríbete aquí${icon.arrow}</a>
+        <p class="contact-band__privacy">Antes de inscribirte, revisa nuestra <a href="${prefix}privacidad.html">Política de privacidad</a>: ahí explicamos cómo usamos tus datos y cómo pedir que los borremos.</p>
+      </div>
     </div>
     <p class="contact-band__note">${icon.info}<span>No podemos responder consultas médicas individuales. Ante síntomas nuevos o urgencias, consulta a tu equipo de salud o llama a <a href="tel:6003607777">Salud Responde 600 360 7777</a>.</span></p>
   </div>
@@ -107,7 +111,7 @@ function footer(prefix) {
     <div class="footer-grid">
       <div>
         <div class="footer-brand">${logo(prefix)}<div><strong>PARKINSON CHILE</strong><span>${LEMA}</span></div></div>
-        <p>Corporación sin fines de lucro creada por personas con Parkinson y sus cuidadores, para personas con Parkinson y sus cuidadores en Chile.</p>
+        <p>Corporación sin fines de lucro creada por y para personas con Parkinson, sus familias y cuidadores en Chile.</p>
       </div>
       <div><h3>La guía</h3><ul><li><a href="${prefix}recien-diagnosticado.html">¿Te diagnosticaron Parkinson?</a></li>${secs}</ul></div>
       <div><h3>Descargas</h3><ul>${dls}<li><a href="${prefix}descargas.html">Ver todas las descargas</a></li></ul></div>
@@ -115,7 +119,7 @@ function footer(prefix) {
         <li><a href="mailto:${contacto.email}">${contacto.email}</a></li>
         <li><a href="tel:${contacto.telefonoHref}">${contacto.telefono}</a></li>
         <li><a href="${contacto.whatsapp}" target="_blank" rel="noopener">Escribir por WhatsApp</a></li>
-        <li><a href="${contacto.formulario}" target="_blank" rel="noopener">Formulario de contacto</a></li>
+        <li><a href="${contacto.formulario}" target="_blank" rel="noopener">Inscríbete en la comunidad</a></li>
         <li><a href="${prefix}privacidad.html">Política de privacidad</a></li>
       </ul></div>
     </div>

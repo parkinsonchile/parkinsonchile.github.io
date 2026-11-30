@@ -92,7 +92,7 @@ function inicio() {
     </div>
   </div>
 </section>`;
-  return page({ title: "", description: "Comunidad creada por personas con Parkinson y sus cuidadores, para personas con Parkinson y sus cuidadores en Chile: información confiable, apoyo y redes.", active: "inicio", body });
+  return page({ title: "", description: "Comunidad creada por y para personas con Parkinson, sus familias y cuidadores en Chile: información confiable, apoyo y redes.", active: "inicio", body });
 }
 
 // =============================================================
@@ -119,7 +119,7 @@ function quienesSomos() {
       </div>`),
     block("proposito", 3, "Qué hacemos", "Nuestro propósito se resume en cuatro verbos.", cards(verbs, { cols: 4, numbered: true })),
   ].join("");
-  const body = pageHero({ crumbs: [HOME, ["Quiénes somos"]], eyebrow: "Sección 01 · Conocernos", title: "Quiénes somos", lead: "Una comunidad creada por personas con Parkinson y sus cuidadores, para personas con Parkinson y sus cuidadores." })
+  const body = pageHero({ crumbs: [HOME, ["Quiénes somos"]], eyebrow: "Sección 01 · Conocernos", title: "Quiénes somos", lead: "Una comunidad creada por y para personas con Parkinson, sus familias y cuidadores." })
     + `<div class="container"><figure class="team-photo"><a href="assets/img/${C.fotos.portada.img}" data-lightbox="comunidad"><img src="assets/img/${C.fotos.portada.img}" alt="${esc(C.fotos.portada.alt)}" width="2600" height="693"></a><figcaption>${esc(C.fotos.comunidadPie)}</figcaption></figure></div>`
     + withToc([["origen", "Nuestro origen"], ["mision-vision", "Misión y visión"], ["proposito", "Qué hacemos"]], [], content)
     + pager("quienes-somos");

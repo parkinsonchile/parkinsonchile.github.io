@@ -519,7 +519,7 @@ export const instagram = [
 // Textos de la revisión de los fundadores ("Revisión web 2", noviembre 2026)
 // =====================================================================
 export const inicioBienvenida = {
-  titulo: "Bienvenidos a la comunidad creada por personas con Parkinson y sus cuidadores, para personas con Parkinson y sus cuidadores.",
+  titulo: "Bienvenidos a la comunidad creada por y para personas con Parkinson, sus familias y cuidadores.",
   bajada: "Formamos vínculos para acompañarnos, escucharnos y ayudarnos.",
   boton: "El Parkinson no define tus límites: los defines tú",
 };
@@ -539,12 +539,12 @@ export const eventos = {
       id: "primer-encuentro",
       fecha: "2026-11-12",
       titulo: "Primer Encuentro de Parkinson Chile",
-      lugar: "Club de Golf La Dehesa, Santiago",
+      lugar: "Santiago",
       asistentes: "Más de 60 personas",
       bajada: "Nuestro primer gran encuentro como comunidad.",
       pendiente: true, // resumen escrito a partir de las fotos: confirmar con los fundadores
       resumen: [
-        "El 12 de noviembre nos reunimos por primera vez como comunidad en el Club de Golf La Dehesa. Fuimos más de 60 personas: personas con Parkinson, sus familias, cuidadores y amigos de la Corporación.",
+        "El 12 de noviembre nos reunimos por primera vez como comunidad en Santiago. Fuimos más de 60 personas: personas con Parkinson, sus familias, cuidadores y amigos de la Corporación.",
         "Compartimos la mesa y una conversación abierta en la que varios asistentes tomaron el micrófono para contar su historia, sus aprendizajes y lo que significa vivir con Parkinson.",
         "Fue una noche para conocernos, escucharnos y comprobar que nadie tiene que enfrentar solo el Parkinson. ¡Gracias a todos los que vinieron! Este fue el primero de muchos encuentros.",
       ],
@@ -575,8 +575,8 @@ export const quienesSomosTexto = {
 // y poner provisoria: false). Las fotos van en sitio-nuevo/assets/img/.
 export const fotos = {
   // Foto grupal real del Primer Encuentro (IMG_4235): portada del inicio y foto grande de Quiénes somos
-  portada: { img: "comunidad-primer-encuentro.jpg", alt: "Más de 60 personas de la comunidad Parkinson Chile reunidas en el Primer Encuentro, en el Club de Golf La Dehesa", provisoria: false },
-  comunidadPie: "Primer Encuentro de Parkinson Chile · 12 de noviembre de 2026 · Club de Golf La Dehesa",
+  portada: { img: "comunidad-primer-encuentro.jpg", alt: "Más de 60 personas de la comunidad Parkinson Chile reunidas en el Primer Encuentro, en Santiago", provisoria: false },
+  comunidadPie: "Primer Encuentro de Parkinson Chile · 12 de noviembre de 2026 · Santiago",
 };
 
 // Página "¿Te diagnosticaron Parkinson?" (reemplaza a la hoja de ruta)

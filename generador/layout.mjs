@@ -1,4 +1,4 @@
-import { secciones, descargas, contacto, REVISION, PROTOTIPO, NOTAS_INTERNAS } from "./contenido.mjs";
+import { secciones, descargas, contacto, PROTOTIPO, NOTAS_INTERNAS } from "./contenido.mjs";
 
 // ---------- Utilidades ----------
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -125,7 +125,7 @@ function footer(prefix) {
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} Parkinson Chile · parkinsonchile.org</span>
-      <span>Información revisada en ${REVISION}. Verifica siempre los datos vigentes con la institución responsable.</span>
+      <span>Verifica siempre los datos vigentes con la institución responsable.</span>
     </div>
   </div>
 </footer>

@@ -165,7 +165,7 @@ function queEs() {
     block("quien-trata", 4, "¿Qué médico trata el Parkinson?", "La atención especializada permite confirmar el diagnóstico y ajustar el manejo a cada persona.", `
       <article class="card card--mint"><span class="card__tag">Médico principal</span><h3>Neurólogo/a</h3><p>Diagnostica, indica tratamientos y controla la evolución. Idealmente, un neurólogo especialista en trastornos del movimiento, con experiencia específica en Parkinson. El cuidado puede sumar kinesiología, fonoaudiología y terapia ocupacional.</p></article>`),
     block("mitos", 5, "Mitos que conviene dejar atrás", "", `<div class="myths">${C.mitos.map((m) => `<article class="myth"><p class="myth__m"><b>Mito</b>${esc(m[0])}</p><p class="myth__r"><b>Realidad</b>${esc(m[1])}</p></article>`).join("")}</div>
-      <p class="source-note">Fuentes: OMS, NINDS, Parkinson’s Foundation, Minsal GES 62 y Movement Disorder Society. Consultadas en ${C.REVISION}.</p>`),
+      <p class="source-note">Fuentes: OMS, NINDS, Parkinson’s Foundation, Minsal GES 62 y Movement Disorder Society.</p>`),
   ].join("");
   const body = pageHero({ crumbs: [HOME, ["Qué es el Parkinson"]], eyebrow: "Sección 02 · Comprender", title: "¿Qué es el Parkinson?", lead: "Qué ocurre en el cerebro y por qué no se manifiesta igual en cada persona.", img: "pareja-parque.jpg", alt: "Pareja adulta caminando por un parque arbolado", keyidea: "Es una enfermedad neurológica progresiva, tratable y mucho más amplia que el temblor." })
     + withToc([["cerebro", "Qué ocurre en el cerebro"], ["sintomas", "Síntomas"], ["causas", "Causas e inicio joven"], ["quien-trata", "Qué médico lo trata"], ["mitos", "Mitos"]], ["preparar-la-consulta"], content)
@@ -446,7 +446,7 @@ function donde() {
     block("organizaciones", 2, "Organizaciones de referencia", "Instituciones que impulsan investigación, educación, apoyo a pacientes e incidencia pública.", `<div class="dir">${orgs}</div><p class="source-note">Consulta el sitio oficial de cada organización para confirmar programas, idioma y formas de participación vigentes.</p>`),
     block("confiable", 3, "Cómo reconocer información confiable", "Google a las 3 de la mañana no es tu amigo: elige una o dos fuentes confiables y conversa con tu médico.", `
       <div class="cards cards--3">${C.confiable.map((c, i) => `<article class="card" style="border-top:6px solid ${["#2f8f5b", "#d9a400", "#c0392b"][i]}"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></article>`).join("")}</div>`),
-    block("redes", 4, "Cuentas recomendadas en Instagram", "Médicos, terapeutas, investigación y comunidad, en Chile y el mundo.", `${ig}<p class="source-note">Selección elaborada a partir de notas de prensa y directorios institucionales revisados en ${C.REVISION}.</p>`),
+    block("redes", 4, "Cuentas recomendadas en Instagram", "Médicos, terapeutas, investigación y comunidad, en Chile y el mundo.", `${ig}<p class="source-note">Selección elaborada a partir de notas de prensa y directorios institucionales.</p>`),
   ].join("");
   const body = pageHero({ crumbs: [HOME, ["Dónde informarse"]], eyebrow: "Sección 06 · Informarse", title: "Dónde informarse", lead: "Encuentra fuentes de información confiables.", img: null })
     + withToc([["oficiales", "Fuentes oficiales"], ["organizaciones", "Organizaciones"], ["confiable", "Información confiable"], ["redes", "Instagram"]], [], content)
@@ -493,10 +493,10 @@ function mundo() {
     block("organizaciones", 1, "Organizaciones de referencia", "Instituciones que impulsan investigación, educación, apoyo a pacientes e incidencia pública.", `<div class="dir">${orgs}</div><p class="source-note">Consulta el sitio oficial de cada organización para confirmar programas, cobertura, idioma y formas de participación vigentes.</p>`),
     block("centros", 2, "Diez centros internacionales de referencia", "Instituciones con programas especializados, terapias avanzadas e investigación en Parkinson.", `
       <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Centro / ciudad</th><th scope="col">Fortaleza distintiva</th><th scope="col">Terapias</th></tr></thead><tbody>${cms}</tbody></table></div>
-      <p class="source-note">Selección informativa actualizada en ${C.REVISION}. No constituye un ranking: los centros publican métricas diferentes y la indicación de cada terapia requiere evaluación médica individual.</p>
+      <p class="source-note">Selección informativa. No constituye un ranking: los centros publican métricas diferentes y la indicación de cada terapia requiere evaluación médica individual.</p>
       <div class="cards cards--2 mt">${C.antesDeContactar.map((s) => `<div class="card card--mint"><h3>Antes de contactar un centro: ${esc(s[0].toLowerCase())}</h3><ul class="dots">${s[1].map((r) => `<li><strong>${esc(r[0])}:</strong> ${esc(r[1])}</li>`).join("")}</ul></div>`).join("")}</div>`),
     block("figuras", 3, "Figuras públicas que han vivido con Parkinson", "Sus trayectorias han dado visibilidad a la enfermedad y muestran que cada experiencia es diferente.", `<div class="dir">${figs}</div><div class="note mt">${icon.info}<p><strong>Importante:</strong> estas historias aportan visibilidad, pero no predicen la evolución de otra persona. El diagnóstico, los síntomas y la respuesta al tratamiento son individuales.</p></div>`),
-    block("redes", 4, "Cuentas recomendadas en Instagram", "Médicos, terapeutas, investigación y comunidad, en Chile y el mundo.", `${ig}<p class="source-note">Selección elaborada a partir de notas de prensa y directorios institucionales revisados en ${C.REVISION}. Instagram no publica un ranking oficial; esta lista refleja reconocimiento y cobertura, no cifras verificadas de seguidores.</p>`),
+    block("redes", 4, "Cuentas recomendadas en Instagram", "Médicos, terapeutas, investigación y comunidad, en Chile y el mundo.", `${ig}<p class="source-note">Selección elaborada a partir de notas de prensa y directorios institucionales. Instagram no publica un ranking oficial; esta lista refleja reconocimiento y cobertura, no cifras verificadas de seguidores.</p>`),
   ].join("");
   const body = pageHero({ crumbs: [HOME, ["Parkinson en el mundo"]], eyebrow: "Sección 06 · Explorar", title: "Parkinson en el mundo", lead: "Organizaciones, centros internacionales, figuras públicas y recursos para seguir aprendiendo más allá de Chile.", img: null })
     + withToc([["organizaciones", "Organizaciones"], ["centros", "Centros internacionales"], ["figuras", "Figuras públicas"], ["redes", "Redes sociales"]], ["recursos-internacionales"], content)
@@ -614,7 +614,7 @@ function descargasPage() {
     <div class="mt-l"><h2 style="font-size:1.35rem">${esc(s.label)}</h2><div class="downloads">${C.descargas.filter((d) => d.seccion === s.id).map((d) => downloadCard(d.id, d.destacado)).join("")}</div></div>`).join("");
   const body = pageHero({ crumbs: [HOME, ["Descargas"]], eyebrow: "Para imprimir y llevar", title: "Descargas", lead: "Guías en PDF para leer con calma, imprimir, llevar a la consulta o compartir con tu familia. Todas son gratuitas.", img: null })
     + `<div class="container section--tight" style="padding-top:8px">${groups}
-      <div class="note mt-l">${icon.info}<p>Información revisada en ${C.REVISION}. Las guías son educativas y no reemplazan la indicación de tu equipo de salud. Si encuentras un dato desactualizado, escríbenos a <a href="mailto:${C.contacto.email}">${C.contacto.email}</a>.</p></div>
+      <div class="note mt-l">${icon.info}<p>Las guías son educativas y no reemplazan la indicación de tu equipo de salud. Si encuentras un dato desactualizado, escríbenos a <a href="mailto:${C.contacto.email}">${C.contacto.email}</a>.</p></div>
     </div>`;
   return page({ title: "Descargas", description: "Guías en PDF de Parkinson Chile: preparar la consulta, GES Nº 62, derechos y trámites, medicamentos, ejercicio, alimentación y más.", active: "descargas", body });
 }

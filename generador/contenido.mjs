@@ -65,7 +65,7 @@ export const descargas = todasLasDescargas.filter((d) => !d.oculta && !ocultas.h
 
 // ---------- Hoja de ruta para personas recién diagnosticadas ----------
 // PROTOTIPO: mientras sea true, Google no indexa el sitio (sitio de revisión).
-export const PROTOTIPO = true;
+export const PROTOTIPO = false;
 // NOTAS_INTERNAS: true muestra en las páginas las etiquetas internas ("Por validar", "Foto provisoria", aviso de prototipo).
 // Queda en false: el público nunca debe ver notas de trabajo. Lo pendiente se conversa fuera del sitio.
 export const NOTAS_INTERNAS = false;
